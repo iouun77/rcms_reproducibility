@@ -1,0 +1,15 @@
+{
+ "type": "extension-definition",
+ "spec_version": "2.1",
+ "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+ "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+ "created": "2026-11-23T00:00:00.000Z",
+ "modified": "2026-11-23T00:00:00.000Z",
+ "name": "RCMS ransomware cryptographic behavior",
+ "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+ "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+ "version": "1.0.0",
+ "extension_types": [
+  "property-extension"
+ ]
+}

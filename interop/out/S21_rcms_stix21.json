@@ -1,0 +1,212 @@
+{
+ "type": "bundle",
+ "id": "bundle--c4f81f5b-5d31-40cd-a258-03ad241e018a",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--fbbaf0e7-931e-5302-b1b0-62787bb7f950",
+   "hashes": {
+    "SHA-256": "01ab2dc9645617cb72a53b4c268be33eb4b5e9f193f290c9df6c9ee9229769e7",
+    "MD5": "4c02273b1ad4bc1161a833d03e19e568"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--8f108d01-a6d2-4947-a095-56a1a3a6c541",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Clop",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--fbbaf0e7-931e-5302-b1b0-62787bb7f950"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--906eb8a1-2ca1-4b6f-832f-47b9f35c9f08",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--fbbaf0e7-931e-5302-b1b0-62787bb7f950",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S21",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "public-feed",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "crypto constants",
+       "disassembly (static)"
+      ],
+      "sample__hash__sha256": "01ab2dc9645617cb72a53b4c268be33eb4b5e9f193f290c9df6c9ee9229769e7",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "4c02273b1ad4bc1161a833d03e19e568",
+      "sample__hash__import_hash": "0329221787df822934882df7ce296d0a",
+      "sample__compile__timestamp": "2014-09-16",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "README_README.txt",
+      "ransom_note__file__hash": "Undetermined",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Not-Analyzed",
+      "payment__contact": "Undetermined",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Yes",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Tor",
+      "payment__tor_site__present": "Yes",
+      "decryptor__public__present": "No",
+      "decryptor__public__reference": "None",
+      "decryptor__public__type": "None",
+      "decryptor__public__availability": "None"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Exclude-Only",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": "Undetermined",
+      "target__network_share__targeted": "No",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "No",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "No",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "No",
+      "impact__lateral_movement__present": "No",
+      "impact__smb__present": "No",
+      "impact__psexec__present": "No",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "No"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "RC4"
+      ],
+      "crypto__symmetric__key_size": "Undetermined",
+      "crypto__symmetric__block_mode": "XOR-Stream",
+      "crypto__asymmetric__algorithm": [
+       "RSA"
+      ],
+      "crypto__asymmetric__key_size": "2048",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Multi-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Platform-CSPRNG",
+      "crypto__random_number_generator__applied_to": [
+       "key-generation"
+      ],
+      "crypto__random_number_generator__function": "Undetermined",
+      "crypto__random_number_generator__reseeding": "Undetermined",
+      "crypto__key__scope": "Per-File",
+      "crypto__key__wrapping": "RSA-Wrapped",
+      "crypto__key__reuse": "No",
+      "crypto__key__generation_function": "Undetermined",
+      "crypto__key__wrapping_sequence": "AES->RSA",
+      "crypto__key__storage_location": "Header",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "Yes",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "None",
+      "crypto__iv__function": "Undetermined",
+      "crypto__iv__storage_location": "Header",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": [
+       "Full"
+      ],
+      "crypto__encryption__size_policy": "Undetermined",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Header"
+     },
+     "recoverability": {
+      "family__name": "Clop",
+      "family__confidence": "Medium",
+      "family__variant": "CL0P",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "2019-02",
+      "family__timeline__evidence": "public-report",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "Medium",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "None",
+      "recovery__method__required_artifacts": "None",
+      "recovery__method__required_conditions": "None",
+      "recovery__keyspace__exponent": "256",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Infeasible",
+      "recovery__assessment__evidence_completeness": "Partial",
+      "recovery__assessment__confidence": "Medium",
+      "summary__verdict": "Clop: Infeasible",
+      "summary__key_findings": "[\"RC4+RSA\",\"targets specific extensions\"]"
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e1be242f-9831-4286-b621-eb4338135a87",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--906eb8a1-2ca1-4b6f-832f-47b9f35c9f08",
+   "target_ref": "malware--8f108d01-a6d2-4947-a095-56a1a3a6c541"
+  }
+ ]
+}

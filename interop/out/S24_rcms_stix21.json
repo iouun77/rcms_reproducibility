@@ -1,0 +1,246 @@
+{
+ "type": "bundle",
+ "id": "bundle--f2fc2687-cc6c-48d0-9637-2c5e026425d8",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--a281819e-c663-5847-a091-95e3d294ed78",
+   "hashes": {
+    "SHA-256": "00abad557820edf9bbc0e848f875966ff28be6979f7ce5c1ebd27180689d1b79",
+    "MD5": "b1ba186a8e87ae28ef55a7a95a4cd41b"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--12d34b28-34e2-4222-9d75-845381121587",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Babuk",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--a281819e-c663-5847-a091-95e3d294ed78"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--add68a23-f48c-4fca-b484-15bc196795c7",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--a281819e-c663-5847-a091-95e3d294ed78",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S24",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "user-provided sample",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "crypto constants",
+       "disassembly (capstone x86)",
+       "ChaCha20 state layout",
+       "global key/nonce initialisation site"
+      ],
+      "sample__hash__sha256": "00abad557820edf9bbc0e848f875966ff28be6979f7ce5c1ebd27180689d1b79",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "b1ba186a8e87ae28ef55a7a95a4cd41b",
+      "sample__hash__import_hash": "a07d82bc384cbae972c1524ff6fb5cc1",
+      "sample__compile__timestamp": "2020-12-30T00:00:00Z",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "How To Restore Your Files.txt",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "http://babukq4e2p4wu4iq.onion/login.php?id=8M60J4vCbbkKgM6QnA07E9qpkn0Qk7",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Yes",
+      "payment__victim_id__format": "Custom",
+      "payment__negotiation__channel": "Tor",
+      "payment__tor_site__present": "Yes",
+      "decryptor__public__present": "No",
+      "decryptor__public__reference": "Avast Decryption Tool for Babuk (other extensions only)",
+      "decryptor__public__type": "Vendor",
+      "decryptor__public__availability": "Unavailable"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": [
+       ".__NIST_K571__"
+      ],
+      "target__file_extension__policy": "Exclude-Only",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": [
+       "Windows",
+       "Windows.old",
+       "Program Files",
+       "Program Files (x86)",
+       "ProgramData",
+       "All Users",
+       "$Recycle.Bin",
+       "Tor Browser",
+       "Internet Explorer",
+       "Google",
+       "Opera",
+       "Opera Software",
+       "Mozilla",
+       "Mozilla Firefox"
+      ],
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "Yes",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "No",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "No",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "Yes",
+      "impact__psexec__present": "No",
+      "impact__active_directory__enumeration": "No",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "ChaCha20"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "XOR-Stream",
+      "crypto__asymmetric__algorithm": [
+       "ECC-Other"
+      ],
+      "crypto__asymmetric__key_size": "571",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Two-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Custom",
+      "crypto__random_number_generator__applied_to": [
+       "ECDH ephemeral private key (72 bytes)"
+      ],
+      "crypto__random_number_generator__function": "[{\"name\": \"SystemFunction036 (RtlGenRandom) -> ChaCha20 ratchet\"}]",
+      "crypto__random_number_generator__reseeding": "Once",
+      "crypto__key__scope": "Per-Victim",
+      "crypto__key__wrapping": "ECC-Wrapped",
+      "crypto__key__reuse": "Yes",
+      "crypto__key__generation_function": "[{\"name\": \"init_globals\", \"address\": \"0x404b7a\", \"evidence\": \"key at 0x408398/0x4083b8 and nonce at 0x4083d8 derived once from 0x408308\"}]",
+      "crypto__key__wrapping_sequence": "ChaCha20 <- SHA-256 <- ECDH-K571",
+      "crypto__key__storage_location": "Sidecar",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "No",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Reused",
+      "crypto__iv__function": "[{\"name\": \"chacha_init\", \"address\": \"0x403350\", \"evidence\": \"state[0..3]=sigma, state[4..11]=key, state[12]=counter, state[13..15]=nonce\"}]",
+      "crypto__iv__storage_location": "None",
+      "crypto__kdf__present": "Yes",
+      "crypto__kdf__algorithm": "Custom",
+      "crypto__kdf__iteration_count": "1",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "256",
+      "crypto__encryption__extent": [
+       "Full",
+       "Partial"
+      ],
+      "crypto__encryption__size_policy": [
+       "3 chunks of 10 MiB (0xa00000) at offsets i*10 MiB for large files",
+       "whole file below the threshold"
+      ],
+      "crypto__file_marker__pattern": "filename suffix '.__NIST_K571__' appended by lstrcatW and committed by MoveFileExW; no in-file magic or footer",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Sidecar"
+     },
+     "recoverability": {
+      "family__name": "Babuk",
+      "family__confidence": "High",
+      "family__variant": "2020-original",
+      "family__builder__lineage": "Babuk-Leaked",
+      "family__timeline__first_seen": "2021-01",
+      "family__timeline__evidence": "compile-timestamp",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "Yes",
+      "weakness__key_reuse__detected": "Yes",
+      "weakness__custom_implementation__risk_level": "High",
+      "crypto__known_plaintext__availability": "Yes",
+      "recovery__method__class": "Key-Reuse",
+      "recovery__method__required_artifacts": [
+       "one plaintext/ciphertext pair from the same infection session",
+       "the pair must be at least as long as the region to be recovered"
+      ],
+      "recovery__method__required_conditions": {
+       "keystream_reuse_confirmed": {
+        "status": "Confirmed",
+        "evidence": "per-victim key reused with fixed IV"
+       },
+       "candidate_verifiable": {
+        "status": "Confirmed",
+        "evidence": "known-plaintext candidate"
+       }
+      },
+      "recovery__keyspace__exponent": "0",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Full",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "Babuk Locker. ChaCha20-256 키와 nonce 를 실행 시작 시 한 번만 생성해 전역 버퍼에 두고, 파일 암호화 호출마다 블록 카운터를 상수 0x14 로 고정한다. 모든 파일이 동일한 키스트림을 공유하므로 평문/암호문 쌍 하나로 전량 복구가 가능하다. 실제 피해 파일이 없어 복구 검증은 미수행이다.",
+      "summary__key_findings": "chacha_init 이 sigma·키·카운터·nonce 를 ChaCha20 IETF 배치로 구성한다. 파일 암호화 호출부 네 곳이 모두 카운터로 0x14 를 넘기고, 키 0x408398 과 nonce 0x4083d8 은 0x404b7a 에서 단 한 번 초기화된다. EndPoint 와 동일한 결함으로 유출 Babuk 빌더 계보를 시사한다."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2f430e39-67c3-40cf-ab45-73d250491c62",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--add68a23-f48c-4fca-b484-15bc196795c7",
+   "target_ref": "malware--12d34b28-34e2-4222-9d75-845381121587"
+  }
+ ]
+}

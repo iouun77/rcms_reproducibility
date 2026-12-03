@@ -1,0 +1,92 @@
+{
+ "schema": "RCMS-1.0",
+ "method_class": {
+  "priority": [
+   "Hardcoded-Key",
+   "Key-Reuse",
+   "Weak-RNG",
+   "Memory-Key",
+   "Static-IV",
+   "None"
+  ],
+  "rules": {
+   "Hardcoded-Key": "weakness.hardcoded_key.detected == Yes",
+   "Key-Reuse": "weakness.key_reuse.detected == Yes (keystream reuse is the primary recovery path; takes precedence over Static-IV)",
+   "Weak-RNG": "weakness.weak_rng.detected == Yes OR weakness.predictable_seed.detected == Yes",
+   "Memory-Key": "evidence.artifacts records key material remaining in process memory (observation field); NOT derived from recovery.method.required_artifacts or recovery.method.class",
+   "Static-IV": "weakness.static_iv.detected == Yes AND NOT key_reuse (IV fixed without a direct key-reuse path)",
+   "None": "otherwise"
+  },
+  "note": "Static-IV is listed after Key-Reuse; when both hold, Key-Reuse is recorded if its prerequisites are met.",
+  "selection": "Eq. (9): among paths whose indicator is Yes, record the highest-priority path whose prerequisites are all Confirmed (assessment Full); if none, record the highest-priority path whose indicator is Yes (assessment Partial); if no indicator is Yes and any is Undetermined/Not-Analyzed, method and assessment are Undetermined/Not-Analyzed (Not-Analyzed takes precedence)"
+ },
+ "prerequisites": {
+  "Hardcoded-Key": {
+   "file_encryption_key_verified": "status==Confirmed"
+  },
+  "Key-Reuse": {
+   "keystream_reuse_confirmed": "status==Confirmed",
+   "candidate_verifiable": "status==Confirmed"
+  },
+  "Static-IV": {
+   "keystream_reuse_confirmed": "status==Confirmed"
+  },
+  "Weak-RNG": {
+   "seed_observable": "status==Confirmed",
+   "candidate_verifiable": "status==Confirmed"
+  },
+  "Memory-Key": {
+   "no_reboot_heap_intact": "status==Confirmed"
+  },
+  "_note": "prerequisites are read from structured required_conditions object {condition:{status:Confirmed|Not-Confirmed|Undetermined}}, NOT from free-text substring matching"
+ },
+ "bruteforce_feasibility": {
+  "allowed": [
+   "Immediate",
+   "Conditional",
+   "No",
+   "Undetermined",
+   "Not-Analyzed"
+  ],
+  "rule": "keyspace == 0 -> No (reserved: no exhaustive-search target; checked before thresholds); keyspace in {Undetermined,Not-Analyzed} -> same state; 0<keyspace<=T1 -> Immediate; T1<keyspace<=T3 -> Conditional (tiers 2 and 3 merged); keyspace>T3 -> No. T2 is used only by recovery.seed.feasibility",
+  "thresholds": {
+   "T1": 40,
+   "T2": 56,
+   "T3": 64,
+   "unit": "bits"
+  },
+  "keyspace_zero": "reserved value meaning 'no exhaustive-search target' (recovery via method path); not a 0-bit keyspace",
+  "note": "keyspace (= recorded exponent k) is an evidence-based upper bound on log2 of the enumerable candidate set; the true candidate count N satisfies N <= 2^k. 'No' (keyspace>T3) means the cost upper bound exceeds the T3 budget profile - a sufficient-condition test under the assumed verification rate, not a proof of cryptographic infeasibility; 'Immediate'/'Conditional' likewise bound the cost from above."
+ },
+ "assessment_class": {
+  "allowed": [
+   "Full",
+   "Partial",
+   "Keyspace-Reduced",
+   "Infeasible",
+   "Undetermined",
+   "Not-Analyzed"
+  ],
+  "rule": "Full if some indicated path has all prerequisites Confirmed; Partial if a path is indicated but no indicated path has its prerequisites met; Undetermined/Not-Analyzed if no indicator is Yes and any is unknown; otherwise Keyspace-Reduced if bruteforce in {Immediate,Conditional}, Undetermined/Not-Analyzed if bruteforce is unknown, else Infeasible",
+  "definitions": {
+   "Full": "theoretical recoverability under stated prerequisites (NOT demonstrated decryption)",
+   "Infeasible": "no known recovery path within observed scope (NOT proven mathematical impossibility)"
+  }
+ },
+ "known_plaintext_availability": {
+  "rule": "candidate_observed == Yes -> Yes; else Undetermined",
+  "cue_only": "encryption.extent in {Partial,Intermittent,Header-Only} AND ext.included == Yes is a search cue only; never yields Yes by itself",
+  "semantics": "candidate-present only (observation cue). NOT an input to assessment_class. For Key-Reuse/Static-IV, required_conditions.candidate_verifiable=Confirmed means a concrete verification oracle (plaintext-ciphertext pair or known fixed header) is identified in the record; actual acquisition of a pair for a given victim is an operational condition at response time, outside the judgment."
+ },
+ "evaluation_order": "see method_class.selection (Eq. 9); method priority Hardcoded-Key > Key-Reuse > Weak-RNG > Memory-Key > Static-IV",
+ "three_valued_logic": "Kleene K3: True∨U=True; False∧U=False; ¬U=U; else U. Not-Analyzed ≺ Undetermined precedence (Eq. 4-5). method_class: max-priority confirmed indicator; if none confirmed and any indicator Undetermined -> Undetermined; assessment inherits Undetermined.",
+ "weakness": {
+  "predictable_seed": "seed_source in {SystemTime,TickCount,ProcessId,ThreadId} -> Yes; Composite/Undetermined -> Undetermined; Not-Analyzed -> Not-Analyzed; else No",
+  "weak_rng": "rng.algorithm in {MT19937,LCG,Xorshift} -> Yes; elif rng.source in {Libc-Rand,Custom-PRNG,Time-Based} -> predictable_seed; elif rng.source unknown -> its state; else No",
+  "hardcoded_key": "key.storage_location == Hardcoded OR key.scope == Global-Hardcoded",
+  "static_iv": "iv.method in {Static,Reused} -> Yes; unknown -> its state; else No",
+  "key_reuse": "keystream reuse = (key.reuse == Yes OR key.scope in {Per-Victim,Per-Campaign,Global-Hardcoded}) AND (iv.method in {Static,Reused} OR (iv.method == None AND block_mode in {XOR-Stream,CTR,OFB,CFB})); Derived or unknown IV -> Undetermined; Kleene AND",
+  "memory_key_indicator": "evidence.artifacts records key material remaining in process memory (observation); recovery.method.required_artifacts is NOT an input"
+ },
+ "required_artifacts": "judgment field: fixed lookup by recovery.method.class; never an input to any rule"
+}

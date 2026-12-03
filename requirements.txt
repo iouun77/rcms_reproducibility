@@ -1,0 +1,11 @@
+# Core (schema validation, scoring, figures, coverage)
+openpyxl==3.1.5        # read the analysts' Excel answer sheets (validation_study)
+matplotlib==3.11.2     # plot_figures.py, plot_fig2_fig3.py
+jsonschema==4.26.0     # STIX/MISP JSON-Schema validation (interop)
+
+# Optional - interoperability conformance checks (interop/validate_stix.py, build_misp_object.py)
+stix2==3.0.2
+stix2-validator==3.3.2
+pymisp==3.0.0
+
+# Python >= 3.10. All other dependencies are the standard library.

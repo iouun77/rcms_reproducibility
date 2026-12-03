@@ -1,0 +1,8 @@
+{
+ "bundles": 24,
+ "stix2_validator_valid": 24,
+ "warnings": 0,
+ "schema_valid": 24,
+ "stix2_parse_ok": 24,
+ "errors": []
+}

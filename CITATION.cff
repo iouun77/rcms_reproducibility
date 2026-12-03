@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the paper and this repository."
+title: "RCMS Reproducibility Package: Ransomware Cryptographic Metadata Schema"
+version: 1.0.0
+date-released: 2026-11-24
+license: MIT
+repository-code: "https://github.com/iouun77/rcms_reproducibility"
+authors:
+  - family-names: "Kim"
+    given-names: "Kimoon"
+    affiliation: "Korea Internet & Security Agency (KISA); Korea University"
+  - family-names: "Lee"
+    given-names: "Seunghyeon"
+    affiliation: "Korea Internet & Security Agency (KISA)"
+  - family-names: "Cho"
+    given-names: "Jungsik"
+    affiliation: "Korea Internet & Security Agency (KISA)"
+  - family-names: "Lee"
+    given-names: "Dongryun"
+    affiliation: "Korea Internet & Security Agency (KISA)"
+  - family-names: "Park"
+    given-names: "Yongkyu"
+    affiliation: "Korea Internet & Security Agency (KISA)"
+  - family-names: "Kim"
+    given-names: "Heeseok"
+    affiliation: "Korea University"
+keywords:
+  - ransomware
+  - cryptography
+  - metadata schema
+  - STIX 2.1
+  - recoverability
+preferred-citation:
+  type: article
+  title: "RCMS: A Ransomware-Native Cryptographic Metadata Schema for Interoperable Sharing and Rule-Based Recoverability Judgments"
+  journal: "under review"
+  year: 2027
+  authors:
+    - family-names: "Kim"
+      given-names: "Kimoon"

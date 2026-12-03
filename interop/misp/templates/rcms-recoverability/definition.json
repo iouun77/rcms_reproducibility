@@ -1,0 +1,202 @@
+{
+  "attributes": {
+    "assessment-class": {
+      "description": "RCMS recovery.assessment.class",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Full",
+        "Partial",
+        "Keyspace-Reduced",
+        "Infeasible",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "bruteforce-feasibility": {
+      "description": "RCMS recovery.bruteforce.feasibility",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Immediate",
+        "Conditional",
+        "No",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "confidence": {
+      "description": "RCMS recovery.assessment.confidence",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "High",
+        "Medium",
+        "Low",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "decryptor-public-present": {
+      "description": "RCMS decryptor.public.present",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Yes",
+        "No",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "decryptor-public-reference": {
+      "description": "RCMS decryptor.public.reference",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "encryption-extent": {
+      "description": "RCMS crypto.encryption.extent",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "ui-priority": 1
+    },
+    "evidence-completeness": {
+      "description": "RCMS recovery.assessment.evidence_completeness",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Complete",
+        "Partial",
+        "Insufficient",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "family": {
+      "description": "RCMS family.name",
+      "disable_correlation": false,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "iv-method": {
+      "description": "RCMS crypto.iv.method",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Random-CSPRNG",
+        "Static",
+        "Reused",
+        "Counter",
+        "Derived",
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "key-scope": {
+      "description": "RCMS crypto.key.scope",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Per-File",
+        "Per-Victim",
+        "Per-Campaign",
+        "Global-Hardcoded",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "keyspace-exponent": {
+      "description": "RCMS recovery.keyspace.exponent",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "method-class": {
+      "description": "RCMS recovery.method.class",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "Weak-RNG",
+        "Hardcoded-Key",
+        "Key-Reuse",
+        "Static-IV",
+        "Memory-Key",
+        "KDF-Weakness",
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "rcms-record-id": {
+      "description": "RCMS meta.record.id",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "required-artifacts": {
+      "description": "RCMS recovery.method.required_artifacts",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "ui-priority": 1
+    },
+    "required-conditions": {
+      "description": "RCMS recovery.method.required_conditions",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "rng-seed-source": {
+      "description": "RCMS crypto.random_number_generator.seed_source",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "OS-Managed",
+        "SystemTime",
+        "TickCount",
+        "ProcessId",
+        "ThreadId",
+        "HardwareRNG",
+        "UserInput",
+        "Hardcoded",
+        "Composite",
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+      ]
+    },
+    "sha256": {
+      "description": "RCMS sample.hash.sha256",
+      "misp-attribute": "sha256",
+      "ui-priority": 1
+    },
+    "symmetric-algorithm": {
+      "description": "RCMS crypto.symmetric.algorithm",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "ui-priority": 1
+    }
+  },
+  "description": "Conditional recoverability judgment of a ransomware sample recorded with RCMS 1.0 (consumer profile): method, prerequisites, keyspace, decryptor availability and key cryptographic determinants. Full = theoretical recoverability under the recorded prerequisites, not demonstrated decryption.",
+  "meta-category": "misc",
+  "name": "rcms-recoverability",
+  "required": [
+    "sha256",
+    "assessment-class",
+    "method-class"
+  ],
+  "uuid": "cac97e19-b3a7-596a-ad7d-fe8d7439d2bb",
+  "version": 1
+}

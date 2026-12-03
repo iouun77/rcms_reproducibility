@@ -1,0 +1,171 @@
+# S24 code excerpts (capstone 32-bit, static only)
+
+## chacha_init @ 0x403350
+00403350  push ebp
+00403351  mov ebp, esp
+00403353  push ecx
+00403354  mov eax, 4
+00403359  imul ecx, eax, 0
+0040335c  mov edx, dword ptr [ebp + 8]
+0040335f  mov dword ptr [edx + ecx], 0x61707865
+00403366  mov eax, 4
+0040336b  shl eax, 0
+0040336e  mov ecx, dword ptr [ebp + 8]
+00403371  mov dword ptr [ecx + eax], 0x3320646e
+00403378  mov edx, 4
+0040337d  shl edx, 1
+0040337f  mov eax, dword ptr [ebp + 8]
+00403382  mov dword ptr [eax + edx], 0x79622d32
+00403389  mov ecx, 4
+0040338e  imul edx, ecx, 3
+00403391  mov eax, dword ptr [ebp + 8]
+00403394  mov dword ptr [eax + edx], 0x6b206574
+0040339b  mov dword ptr [ebp - 4], 0
+004033a2  jmp 0x4033ad
+004033a4  mov ecx, dword ptr [ebp - 4]
+004033a7  add ecx, 1
+004033aa  mov dword ptr [ebp - 4], ecx
+004033ad  cmp dword ptr [ebp - 4], 8
+004033b1  jge 0x4033d1
+004033b3  mov edx, dword ptr [ebp - 4]
+004033b6  mov eax, dword ptr [ebp + 0xc]
+004033b9  lea ecx, [eax + edx*4]
+004033bc  push ecx
+
+## chacha_block(rounds @ 0x403210
+00403210  push ebp
+00403211  mov ebp, esp
+00403213  sub esp, 0x48
+00403216  mov eax, dword ptr [0x4081b0]
+0040321b  xor eax, ebp
+0040321d  mov dword ptr [ebp - 4], eax
+00403220  push 0x40
+00403222  mov eax, dword ptr [ebp + 8]
+00403225  push eax
+00403226  lea ecx, [ebp - 0x44]
+00403229  push ecx
+0040322a  call 0x405030
+0040322f  add esp, 0xc
+00403232  mov edx, dword ptr [ebp + 0x10]
+00403235  mov dword ptr [ebp - 0x48], edx
+00403238  jmp 0x403243
+0040323a  mov eax, dword ptr [ebp - 0x48]
+0040323d  sub eax, 2
+00403240  mov dword ptr [ebp - 0x48], eax
+00403243  cmp dword ptr [ebp - 0x48], 0
+
+## chacha_xor @ 0x402eb0
+00402eb0  push ebp
+00402eb1  mov ebp, esp
+00402eb3  sub esp, 0x8c
+00402eb9  mov eax, dword ptr [0x4081b0]
+00402ebe  xor eax, ebp
+00402ec0  mov dword ptr [ebp - 4], eax
+00402ec3  mov eax, dword ptr [ebp + 0x10]
+00402ec6  push eax
+00402ec7  mov ecx, dword ptr [ebp + 0xc]
+00402eca  push ecx
+00402ecb  mov edx, dword ptr [ebp + 8]
+00402ece  push edx
+00402ecf  lea eax, [ebp - 0x84]
+00402ed5  push eax
+00402ed6  call 0x403350
+00402edb  add esp, 0x10
+00402ede  mov dword ptr [ebp - 0x8c], 0
+00402ee8  jmp 0x402ef9
+00402eea  mov ecx, dword ptr [ebp - 0x8c]
+00402ef0  add ecx, 0x40
+
+## key_setup(once @ 0x404b3b
+00404b3b  call 0x4034b0
+00404b40  push 0x48
+00404b42  push 0x408230
+00404b47  call 0x403420
+00404b4c  add esp, 8
+00404b4f  push 0x408230
+00404b54  push 0x408278
+00404b59  call 0x4034f0
+00404b5e  add esp, 8
+00404b61  push 0x408308
+00404b66  push 0x401bb8
+00404b6b  push 0x408230
+00404b70  call 0x403590
+00404b75  add esp, 0xc
+00404b78  push 0x48
+00404b7a  push 0x408308
+00404b7f  push 0x408398
+00404b84  call 0x4053a0
+00404b89  add esp, 0xc
+00404b8c  push 0x90
+00404b91  push 0x408308
+00404b96  push 0x4083b8
+00404b9b  call 0x4053a0
+00404ba0  add esp, 0xc
+00404ba3  push 0xc
+00404ba5  push 0x408308
+00404baa  push 0x4083d8
+00404baf  call 0x405030
+00404bb4  add esp, 0xc
+00404bb7  push 0xf4
+
+## file_encrypt(large @ 0x4042f3
+004042f3  push 0xa00000
+004042f8  mov ecx, dword ptr [ebp - 0x1a80]
+004042fe  push ecx
+004042ff  mov edx, dword ptr [ebp - 0x1a80]
+00404305  push edx
+00404306  push 0x4083d8
+0040430b  push 0x14
+0040430d  push 0x408398
+00404312  call 0x402eb0
+00404317  add esp, 0x18
+0040431a  push 0xa00000
+0040431f  mov eax, dword ptr [ebp - 0x1a80]
+00404325  push eax
+00404326  mov ecx, dword ptr [ebp - 0x1a80]
+0040432c  push ecx
+0040432d  push 0x4083d8
+00404332  push 0x14
+00404334  push 0x4083b8
+00404339  call 0x402eb0
+0040433e  add esp, 0x18
+00404341  mov edx, dword ptr [ebp - 0x1a80]
+00404347  push edx
+00404348  call dword ptr [0x4090b4]   ; UnmapViewOfFile
+0040434e  jmp 0x40424a
+00404353  jmp 0x4043ff
+00404358  cmp dword ptr [ebp - 0x1a74], 0
+0040435f  jl 0x4043ff
+00404365  jg 0x404374
+00404367  cmp dword ptr [ebp - 0x1a78], 0
+0040436e  jbe 0x4043ff
+
+## file_encrypt(small @ 0x4043a0
+004043a0  mov edx, dword ptr [ebp - 0x1a78]
+004043a6  push edx
+004043a7  mov eax, dword ptr [ebp - 0x1a84]
+004043ad  push eax
+004043ae  mov ecx, dword ptr [ebp - 0x1a84]
+004043b4  push ecx
+004043b5  push 0x4083d8
+004043ba  push 0x14
+004043bc  push 0x408398
+004043c1  call 0x402eb0
+004043c6  add esp, 0x18
+004043c9  mov edx, dword ptr [ebp - 0x1a78]
+004043cf  push edx
+004043d0  mov eax, dword ptr [ebp - 0x1a84]
+004043d6  push eax
+004043d7  mov ecx, dword ptr [ebp - 0x1a84]
+004043dd  push ecx
+004043de  push 0x4083d8
+004043e3  push 0x14
+004043e5  push 0x4083b8
+
+## sha256_init @ 0x40511e
+0040511e  mov dword ptr [edx + ecx], 0x6a09e667
+00405125  mov eax, 4
+0040512a  shl eax, 0
+0040512d  mov ecx, dword ptr [ebp + 8]
+00405130  mov dword ptr [ecx + eax], 0xbb67ae85
+00405137  mov edx, 4

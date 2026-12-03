@@ -1,0 +1,232 @@
+{
+ "type": "bundle",
+ "id": "bundle--36ee1a49-b148-4454-baae-01594bbd845a",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--bff384c7-6b89-5f69-a8ee-9e57b373bd4c",
+   "hashes": {
+    "SHA-256": "048a49744d048d96889885642c985d4bdd8bc1494cb4d6813f068a06a8ca0567",
+    "MD5": "a1adf387a032b237dbe56ceb0039046a"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--b6543afd-d270-4f6d-bf2c-a60280d95ce2",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "BlackCat",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--bff384c7-6b89-5f69-a8ee-9e57b373bd4c"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--4a9d6f9e-0bac-4503-bc55-ee3d8445dd75",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--bff384c7-6b89-5f69-a8ee-9e57b373bd4c",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S18",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "public-feed",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "crypto constants",
+       "disassembly (static)"
+      ],
+      "sample__hash__sha256": "048a49744d048d96889885642c985d4bdd8bc1494cb4d6813f068a06a8ca0567",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "a1adf387a032b237dbe56ceb0039046a",
+      "sample__hash__import_hash": "55c1bce75ad836c886b7fb6bca398063",
+      "sample__compile__timestamp": "2021-12-07",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "RECOVER-${EXT}-FILES.txt",
+      "ransom_note__file__hash": "Undetermined",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Not-Analyzed",
+      "payment__contact": "Undetermined",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Yes",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Tor",
+      "payment__tor_site__present": "Yes",
+      "decryptor__public__present": "No",
+      "decryptor__public__reference": "None",
+      "decryptor__public__type": "None",
+      "decryptor__public__availability": "None"
+     },
+     "behavioral": {
+      "target__file_extension__included": [
+       ".png",
+       ".txt"
+      ],
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Exclude-Only",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": [
+       "windows",
+       "program files",
+       "programdata",
+       "appdata",
+       "$recycle.bin",
+       "boot",
+       "system volume information",
+       "perflogs",
+       "intel",
+       "msocache",
+       "google",
+       "mozilla",
+       "tor browser",
+       "windows.old"
+      ],
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "Undetermined",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "Yes",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "No",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "Yes",
+      "impact__psexec__present": "Yes",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "No"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "ChaCha20",
+       "AES"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "CTR",
+      "crypto__asymmetric__algorithm": [
+       "RSA"
+      ],
+      "crypto__asymmetric__key_size": "2048",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Multi-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "CNG",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Platform-CSPRNG",
+      "crypto__random_number_generator__applied_to": [
+       "key-generation"
+      ],
+      "crypto__random_number_generator__function": "Undetermined",
+      "crypto__random_number_generator__reseeding": "Undetermined",
+      "crypto__key__scope": "Per-File",
+      "crypto__key__wrapping": "RSA-Wrapped",
+      "crypto__key__reuse": "No",
+      "crypto__key__generation_function": "Undetermined",
+      "crypto__key__wrapping_sequence": "AES->RSA",
+      "crypto__key__storage_location": "Header",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "Yes",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Random-CSPRNG",
+      "crypto__iv__function": "Undetermined",
+      "crypto__iv__storage_location": "Header",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": [
+       "Full",
+       "Partial"
+      ],
+      "crypto__encryption__size_policy": "Undetermined",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Header"
+     },
+     "recoverability": {
+      "family__name": "BlackCat",
+      "family__confidence": "High",
+      "family__variant": "Rust/ALPHV",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "2021-11",
+      "family__timeline__evidence": "public-report",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "Medium",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "None",
+      "recovery__method__required_artifacts": "None",
+      "recovery__method__required_conditions": "None",
+      "recovery__keyspace__exponent": "256",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Infeasible",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "BlackCat: Infeasible",
+      "summary__key_findings": "[\"Rust\",\"psexec lateral\"]"
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--2a5c2be4-bbcd-4ca2-b2e5-042e969b00d4",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--4a9d6f9e-0bac-4503-bc55-ee3d8445dd75",
+   "target_ref": "malware--b6543afd-d270-4f6d-bf2c-a60280d95ce2"
+  }
+ ]
+}

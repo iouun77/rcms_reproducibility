@@ -1,0 +1,211 @@
+{
+ "type": "bundle",
+ "id": "bundle--d337a4c9-1753-4b57-bf52-016aa3992670",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--807025a3-2578-54ae-b886-c4d49ce232cf",
+   "hashes": {
+    "SHA-256": "00ae2a6c99fb36307f7218921ebe1dbd1cb1b1f7e0bb59b9f304f0bfec5e362d",
+    "MD5": "fb56f0c0e95d1413f3d99ac9fdf6e927"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--879714ba-22e0-43f7-8ae6-f1df9107e638",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "LockBit",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--807025a3-2578-54ae-b886-c4d49ce232cf"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--816ee52a-d3c9-4a5b-a79e-3b8de3dcbda7",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--807025a3-2578-54ae-b886-c4d49ce232cf",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S8",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "user-provided sample",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "crypto constants"
+      ],
+      "sample__hash__sha256": "00ae2a6c99fb36307f7218921ebe1dbd1cb1b1f7e0bb59b9f304f0bfec5e362d",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "fb56f0c0e95d1413f3d99ac9fdf6e927",
+      "sample__hash__import_hash": "99a76656b5a60103240ed76c608a6a1f",
+      "sample__compile__timestamp": "2020-02-17T00:00:00Z",
+      "sample__packer__name": "Custom",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "Restore-My-Files.txt",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "Tor .onion portal with per-victim id (redacted)",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Undetermined",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Tor",
+      "payment__tor_site__present": "Yes",
+      "decryptor__public__present": "Yes",
+      "decryptor__public__reference": "No More Ransom, Decryption Checker for LockBit",
+      "decryptor__public__type": "Public",
+      "decryptor__public__availability": "Partial"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Undetermined",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": "Undetermined",
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "Yes",
+      "impact__process__termination": "Undetermined",
+      "impact__event_log__deletion": "Yes",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "Yes",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "Yes",
+      "impact__psexec__present": "Undetermined",
+      "impact__active_directory__enumeration": "Yes",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "AES"
+      ],
+      "crypto__symmetric__key_size": "128",
+      "crypto__symmetric__block_mode": "CBC",
+      "crypto__asymmetric__algorithm": "Undetermined",
+      "crypto__asymmetric__key_size": "Undetermined",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Two-Stage",
+      "crypto__custom_implementation__present": "No",
+      "crypto__library__name": "CNG",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Platform-CSPRNG",
+      "crypto__random_number_generator__applied_to": [
+       "per-file AES-128 key",
+       "per-file IV"
+      ],
+      "crypto__random_number_generator__function": "Not-Analyzed",
+      "crypto__random_number_generator__reseeding": "Per-File",
+      "crypto__key__scope": "Per-File",
+      "crypto__key__wrapping": "Custom",
+      "crypto__key__reuse": "No",
+      "crypto__key__generation_function": "Not-Analyzed",
+      "crypto__key__wrapping_sequence": "Not-Analyzed",
+      "crypto__key__storage_location": "Registry",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "Yes",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Random-CSPRNG",
+      "crypto__iv__function": "Not-Analyzed",
+      "crypto__iv__storage_location": "Footer",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": [
+       "Full",
+       "Partial"
+      ],
+      "crypto__encryption__size_policy": "Not-Analyzed",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Footer"
+     },
+     "recoverability": {
+      "family__name": "LockBit",
+      "family__confidence": "Medium",
+      "family__variant": "3.0 (Black)",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "2020-02-17",
+      "family__timeline__evidence": "compile-timestamp",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "Low",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "None",
+      "recovery__method__required_artifacts": "Undetermined",
+      "recovery__method__required_conditions": "Undetermined",
+      "recovery__keyspace__exponent": "128",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Infeasible",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "Petite 로 패킹된 LockBit 3.0(Black) 검체이다. 스텁을 에뮬레이션으로 언패킹한 뒤 암호화 루틴을 디스어셈블하여, 파일당 AES-128 키와 16바이트 IV 를 CryptGenRandom 으로 새로 생성하고(0x41d055) CBC 모드로 암호화함(0x406250 의 pxor 체이닝, 0x406e20 의 T-table AES)을 확정하였다. 파일당 CSPRNG 키·IV 이므로 키 재사용·고정 IV 약점이 없고, 복구는 공격자의 개인 세션 키 없이는 불가능하다(Infeasible). 세션 키는 레지스트리(SOFTWARE\\LockBit)에서 관리하며 vssadmin·wmic·wbadmin·bcdedit 로 복구를 방해한다.",
+      "summary__key_findings": "AES-128-CBC, 파일당 CryptGenRandom 키·IV, 세션 키 레지스트리 관리를 코드로 확정하였다. T-table AES(Te0 0x420740)와 CBC 체이닝(pxor 0x4062d3), 파일당 0x10 바이트 난수 생성이 각각의 코드 위치에서 확인된다. 견고한 설계로 복구 불가."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0e04c60c-0177-4069-bd13-133d7c774644",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--816ee52a-d3c9-4a5b-a79e-3b8de3dcbda7",
+   "target_ref": "malware--879714ba-22e0-43f7-8ae6-f1df9107e638"
+  }
+ ]
+}

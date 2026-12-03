@@ -1,0 +1,2 @@
+{"candidates":8000000,"threads":1,"seconds":5.179,"rate_per_s":1544785,"hits":1,"projected_2^32_seconds":2780.3}
+{"candidates":8000000,"threads":2,"seconds":3.574,"rate_per_s":2238330,"hits":1,"projected_2^32_seconds":1918.8}

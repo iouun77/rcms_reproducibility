@@ -1,0 +1,223 @@
+{
+ "type": "bundle",
+ "id": "bundle--fc70eb46-561c-42a6-9c78-021a764ee75f",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--5dcf0dba-54e0-54a0-867a-b7d846cdb825",
+   "hashes": {
+    "SHA-256": "000db71531e5aa8b30594d305bb3fbce8e2c71f66e2170091ef58b3c1f306f46",
+    "MD5": "ea6d3083f8c1c506fbff457bf09a7ed8"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--1a8a8a1a-30b6-43d0-aa20-284a902089f5",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Phobos",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--5dcf0dba-54e0-54a0-867a-b7d846cdb825"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--d414a2eb-1f4d-4b2b-b384-d6468918a812",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--5dcf0dba-54e0-54a0-867a-b7d846cdb825",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S4",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "user-provided sample",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "disassembly (capstone x86)"
+      ],
+      "sample__hash__sha256": "000db71531e5aa8b30594d305bb3fbce8e2c71f66e2170091ef58b3c1f306f46",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "ea6d3083f8c1c506fbff457bf09a7ed8",
+      "sample__hash__import_hash": "851a0ba8fbb71710075bdfe6dcef92eb",
+      "sample__compile__timestamp": "2020-03-31",
+      "sample__packer__name": "Custom",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "Undetermined",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "Undetermined",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "Undetermined",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Undetermined",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Undetermined",
+      "payment__tor_site__present": "Undetermined",
+      "decryptor__public__present": "Undetermined",
+      "decryptor__public__reference": "Undetermined",
+      "decryptor__public__type": "Undetermined",
+      "decryptor__public__availability": "Undetermined"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Undetermined",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": "Undetermined",
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Undetermined",
+      "impact__backup__deletion": "Undetermined",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "Undetermined",
+      "impact__service__termination": "Undetermined",
+      "impact__safe_mode__modification": "Undetermined",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "Yes",
+      "impact__psexec__present": "Undetermined",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "AES"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "CBC",
+      "crypto__asymmetric__algorithm": [
+       "RSA"
+      ],
+      "crypto__asymmetric__key_size": "1024",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Two-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "Time-Based",
+      "crypto__random_number_generator__seed_source": "Composite",
+      "crypto__random_number_generator__algorithm": "Hash-DRBG",
+      "crypto__random_number_generator__applied_to": [
+       "AES key",
+       "IV"
+      ],
+      "crypto__random_number_generator__function": "Not-Analyzed",
+      "crypto__random_number_generator__reseeding": "Once",
+      "crypto__key__scope": "Per-Victim",
+      "crypto__key__wrapping": "Custom",
+      "crypto__key__reuse": "Yes",
+      "crypto__key__generation_function": "Not-Analyzed",
+      "crypto__key__wrapping_sequence": "Not-Analyzed",
+      "crypto__key__storage_location": "Registry",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "Undetermined",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Derived",
+      "crypto__iv__function": "Not-Analyzed",
+      "crypto__iv__storage_location": "Footer",
+      "crypto__kdf__present": "Yes",
+      "crypto__kdf__algorithm": "Custom",
+      "crypto__kdf__iteration_count": "Undetermined",
+      "crypto__kdf__salt_source": "Undetermined",
+      "crypto__kdf__output_size": "Undetermined",
+      "crypto__encryption__extent": [
+       "Full"
+      ],
+      "crypto__encryption__size_policy": [
+       "files below 0x180000 (1.5MB): full encryption via routine 0x408782",
+       "files at or above 0x180000: alternate routine 0x408c42"
+      ],
+      "crypto__file_marker__pattern": "296-byte footer: magic 0xf0a75e12, 20B tag, 16B IV, 128B RSA-wrapped key, 6B tail",
+      "crypto__original_size__preserved": "Undetermined",
+      "crypto__metadata__storage_location": "Footer"
+     },
+     "recoverability": {
+      "family__name": "Phobos",
+      "family__confidence": "High",
+      "family__variant": "Undetermined",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "Undetermined",
+      "family__timeline__evidence": "Not-Analyzed",
+      "weakness__weak_rng__detected": "Undetermined",
+      "weakness__predictable_seed__detected": "Undetermined",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "High",
+      "crypto__known_plaintext__availability": "Undetermined",
+      "recovery__method__class": "Undetermined",
+      "recovery__method__required_artifacts": [
+       "approximate infection time (from file or event-log timestamps)",
+       "one encrypted file to validate candidate keys"
+      ],
+      "recovery__method__required_conditions": {
+       "seed_observable": {
+        "status": "Undetermined",
+        "evidence": "weak seed suspected; not confirmed"
+       }
+      },
+      "recovery__keyspace__exponent": "Undetermined",
+      "recovery__bruteforce__feasibility": "Undetermined",
+      "recovery__seed__feasibility": "Undetermined",
+      "recovery__assessment__class": "Undetermined",
+      "recovery__assessment__evidence_completeness": "Partial",
+      "recovery__assessment__confidence": "Medium",
+      "summary__verdict": "AES-256-CBC 로 파일을 암호화하고 32바이트 키를 RSA-1024 로 래핑해 296바이트 푸터에 기록한다. 파일 크기 1.5MB 를 경계로 암호화 루틴이 갈린다. 키 구조체의 생성 시점을 정적 분석으로 확정하지 못해 키 범위와 복구 판정은 유보한다.",
+      "summary__key_findings": "aes_init 이 라운드 수를 14 로 설정하여 AES-256 임이 확정된다. 키 구조체는 오프셋 0 에 32바이트 평문 키, 오프셋 0x20 에 128바이트 래핑 키를 담으며 후자가 푸터에 기록된다. AES S-box 는 런타임에 생성된다."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a6592ce8-2467-4cb0-80d7-c9589b935ea5",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--d414a2eb-1f4d-4b2b-b384-d6468918a812",
+   "target_ref": "malware--1a8a8a1a-30b6-43d0-aa20-284a902089f5"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+sample_id,rcms_family,galaxy_cluster,cluster_uuid,match,cluster_has_decryptor_info
+S1,Weaxor,weaxor,7402729e-e23f-549d-bff0-1f64ea104946,value,no
+S2,EndPoint,,,none,no
+S3,GandCrab,GandCrab,5920464b-e093-4fa0-a275-438dffef228f,value,yes
+S4,Phobos,Phobos,d2c7fb08-293e-453b-a213-adeb79505767,value,no
+S5,BlackHunt,blackhunt,4572a0a1-c92b-58cb-b436-51b849fa8653,value,no
+S6,Sodinokibi,Sodinokibi,24bd9a4b-2b66-428b-8e1c-6b280b056c00,value,yes
+S7,Trigona,trigona,6f03f532-e311-5ef8-bb1c-fe157419ec97,value,no
+S8,LockBit,LockBit,8eda8bf1-db5a-412d-8511-45e2f7621d51,value,yes
+S9,Rhysida,rhysida,00cfde20-21c2-547c-ae07-ff42da937b38,value,no
+S10,WannaCry,WannaCry,d62ab8d5-4ba1-4c45-8a63-13fdb099b33c,value,no
+S11,Xorist,Xorist,0a15a920-9876-4985-9d3d-bb0794722258,value,yes
+S12,Magniber,Magniber Ransomware,a0c1790a-3ee7-11e8-9774-93351d675a9e,value,yes
+S13,Conti,Conti,201eff54-d41e-4f70-916c-5dfb9301730a,value,yes
+S14,Pysa,Mespinoza,deed3c10-93b6-41b9-b150-f4dd1b665d87,synonym,no
+S15,Cerber,Cerber,190edf95-9cd9-4e4a-a228-b716d52a751b,value,yes
+S16,MedusaLocker,MedusaLocker,627d603a-906f-4fbf-b922-f03eea4578fe,value,yes
+S17,Akira,Akira,74f4aa81-d494-41b0-90dd-b5958fa4a822,value,no
+S18,BlackCat,BlackCat,e6c09b63-a424-4d9e-b7f7-b752cbbca02a,value,no
+S19,Ryuk,Ryuk ransomware,f9464c80-b776-4f37-8682-ffde0cf8f718,value,no
+S20,Play,PLAY Ransomware,fec32bbf-c4f8-499d-8e2a-743bcdd071e7,value,no
+S21,Clop,Clop,21b349c3-ede2-4e11-abda-1444eb272eff,value,no
+S22,INC,inc ransom,382c9986-8a55-5917-b04e-b0bf2e495320,value,no
+S23,Cactus,cactus,e888321e-c84a-5fa7-8761-dd2aaef691b8,value,no
+S24,Babuk,Babuk Ransomsware,c52a65d5-9bea-4a09-a81b-7f789ab48ce0,value,no

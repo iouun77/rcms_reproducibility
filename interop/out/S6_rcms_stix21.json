@@ -1,0 +1,211 @@
+{
+ "type": "bundle",
+ "id": "bundle--6933d267-c465-462c-bdb3-3df170ba487b",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--3139b721-7964-5ad5-8dd1-74261359ba04",
+   "hashes": {
+    "SHA-256": "00a2a7ae8df72ccb6e40c107f4c8e02ee215f302485df746f7faa6b690926d0f",
+    "MD5": "c3c8177ffa2da6e37dc359779dedb240"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--ccd1c1f5-06dd-4946-ae9f-71e321a770ac",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Sodinokibi",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--3139b721-7964-5ad5-8dd1-74261359ba04"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--76428fc5-6f58-4e89-a2d1-f6cfe0c5ad62",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--3139b721-7964-5ad5-8dd1-74261359ba04",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S6",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "user-provided sample",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "unicorn emulation unpacking",
+       "unpacked image dump",
+       "crypto constants",
+       "disassembly"
+      ],
+      "sample__hash__sha256": "00a2a7ae8df72ccb6e40c107f4c8e02ee215f302485df746f7faa6b690926d0f",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "c3c8177ffa2da6e37dc359779dedb240",
+      "sample__hash__import_hash": "6ed4f5f04d62b18d96b26d6db7c18840",
+      "sample__compile__timestamp": "2019-10-16",
+      "sample__packer__name": "UPX",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "Undetermined",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "Undetermined",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "Undetermined",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Undetermined",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Undetermined",
+      "payment__tor_site__present": "Undetermined",
+      "decryptor__public__present": "Undetermined",
+      "decryptor__public__reference": "Undetermined",
+      "decryptor__public__type": "Undetermined",
+      "decryptor__public__availability": "Undetermined"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Undetermined",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": "Undetermined",
+      "target__network_share__targeted": "Undetermined",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Undetermined",
+      "impact__backup__deletion": "Undetermined",
+      "impact__process__termination": "Undetermined",
+      "impact__event_log__deletion": "Undetermined",
+      "impact__service__termination": "Undetermined",
+      "impact__safe_mode__modification": "Undetermined",
+      "impact__lateral_movement__present": "Undetermined",
+      "impact__smb__present": "Undetermined",
+      "impact__psexec__present": "Undetermined",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "Salsa20"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "XOR-Stream",
+      "crypto__asymmetric__algorithm": [
+       "ECC-Curve25519"
+      ],
+      "crypto__asymmetric__key_size": "256",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Two-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "Undetermined",
+      "crypto__random_number_generator__seed_source": "Undetermined",
+      "crypto__random_number_generator__algorithm": "Undetermined",
+      "crypto__random_number_generator__applied_to": "Undetermined",
+      "crypto__random_number_generator__function": "Not-Analyzed",
+      "crypto__random_number_generator__reseeding": "Undetermined",
+      "crypto__key__scope": "Per-Victim",
+      "crypto__key__wrapping": "ECC-Wrapped",
+      "crypto__key__reuse": "No",
+      "crypto__key__generation_function": "Not-Analyzed",
+      "crypto__key__wrapping_sequence": "Not-Analyzed",
+      "crypto__key__storage_location": "Registry",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "No",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Undetermined",
+      "crypto__iv__function": "Not-Analyzed",
+      "crypto__iv__storage_location": "Undetermined",
+      "crypto__kdf__present": "Yes",
+      "crypto__kdf__algorithm": "Custom",
+      "crypto__kdf__iteration_count": "Undetermined",
+      "crypto__kdf__salt_source": "Undetermined",
+      "crypto__kdf__output_size": "Undetermined",
+      "crypto__encryption__extent": [
+       "Full"
+      ],
+      "crypto__encryption__size_policy": "Not-Analyzed",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "Undetermined",
+      "crypto__metadata__storage_location": "Undetermined"
+     },
+     "recoverability": {
+      "family__name": "Sodinokibi",
+      "family__confidence": "High",
+      "family__variant": "Undetermined",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "2019-10-16",
+      "family__timeline__evidence": "compile-timestamp",
+      "weakness__weak_rng__detected": "Undetermined",
+      "weakness__predictable_seed__detected": "Undetermined",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "Undetermined",
+      "weakness__key_reuse__detected": "Undetermined",
+      "weakness__custom_implementation__risk_level": "Medium",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "Undetermined",
+      "recovery__method__required_artifacts": "Undetermined",
+      "recovery__method__required_conditions": "Undetermined",
+      "recovery__keyspace__exponent": "256",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Undetermined",
+      "recovery__assessment__evidence_completeness": "Partial",
+      "recovery__assessment__confidence": "Medium",
+      "summary__verdict": "UPX 패킹을 에뮬레이션으로 해제한 결과 Salsa20 과 Curve25519 를 함께 쓰는 NaCl 계열 자체 구현 암호가 확인되었다. 대칭 암호로 파일을 암호화하고 Curve25519 ECDH 로 키를 보호하는 구조로, 키 범위와 저장 위치는 미확정이다.",
+      "summary__key_findings": "언패킹 이미지에 Salsa20 sigma 두 종(expand 32/16-byte k)과 Curve25519 몽고메리 상수 121665 가 존재한다. 다만 언패킹이 불완전하여 이 상수를 사용하는 코드는 복원되지 않아 키 생애주기는 추적하지 못하였다."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--106301a9-745d-4df5-89fb-bcc193b0b3fd",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--76428fc5-6f58-4e89-a2d1-f6cfe0c5ad62",
+   "target_ref": "malware--ccd1c1f5-06dd-4946-ae9f-71e321a770ac"
+  }
+ ]
+}

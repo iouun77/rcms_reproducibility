@@ -1,0 +1,211 @@
+{
+ "type": "bundle",
+ "id": "bundle--21eab4f3-8f73-45dd-b6a7-339826347d11",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--4baada89-b18a-5974-a483-50345c9a7cbc",
+   "hashes": {
+    "SHA-256": "00ad3f21f7fdb1b6ea90af22b98d82c08932dff6beca7e037a9a86b2c4f3dee3",
+    "MD5": "b97a219362a0b852f8a68a2e6a045289"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--345b30e0-b09c-4fae-bd80-9d3d0530d807",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Trigona",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--4baada89-b18a-5974-a483-50345c9a7cbc"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--22c2ce46-99df-4583-a280-35182ce9ff7a",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--4baada89-b18a-5974-a483-50345c9a7cbc",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S7",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "user-provided sample",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "Delphi RTTI unit names",
+       "crypto constants",
+       "disassembly (capstone x86)"
+      ],
+      "sample__hash__sha256": "00ad3f21f7fdb1b6ea90af22b98d82c08932dff6beca7e037a9a86b2c4f3dee3",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "b97a219362a0b852f8a68a2e6a045289",
+      "sample__hash__import_hash": "56cd3cc0c6aa320b1afc161092b234a4",
+      "sample__compile__timestamp": "2024-02-01T00:00:00Z",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "how_to_decrypt.hta",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "Undetermined",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "Undetermined",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Undetermined",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Undetermined",
+      "payment__tor_site__present": "Undetermined",
+      "decryptor__public__present": "Undetermined",
+      "decryptor__public__reference": "Undetermined",
+      "decryptor__public__type": "Undetermined",
+      "decryptor__public__availability": "Undetermined"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Undetermined",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": "Undetermined",
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "Yes",
+      "impact__process__termination": "Undetermined",
+      "impact__event_log__deletion": "Undetermined",
+      "impact__service__termination": "Undetermined",
+      "impact__safe_mode__modification": "Undetermined",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "Yes",
+      "impact__psexec__present": "Undetermined",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "AES"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "ECB",
+      "crypto__asymmetric__algorithm": [
+       "RSA"
+      ],
+      "crypto__asymmetric__key_size": "Undetermined",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Two-Stage",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "Tick-Based",
+      "crypto__random_number_generator__seed_source": "HardwareRNG",
+      "crypto__random_number_generator__algorithm": "Custom",
+      "crypto__random_number_generator__applied_to": [
+       "AES-256 key",
+       "16-byte IV"
+      ],
+      "crypto__random_number_generator__function": "[{\"name\": \"SafeRandomizer.GetByte\", \"address\": \"0x4237d8\", \"evidence\": \"1000 rounds of 8 parity bits from QueryPerformanceCounter deltas, XOR-accumulated\"}]",
+      "crypto__random_number_generator__reseeding": "Once",
+      "crypto__key__scope": "Per-Victim",
+      "crypto__key__wrapping": "RSA-Wrapped",
+      "crypto__key__reuse": "Yes",
+      "crypto__key__generation_function": "Not-Analyzed",
+      "crypto__key__wrapping_sequence": "Not-Analyzed",
+      "crypto__key__storage_location": "Registry",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "No",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Random-CSPRNG",
+      "crypto__iv__function": "Not-Analyzed",
+      "crypto__iv__storage_location": "Footer",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": "Undetermined",
+      "crypto__encryption__size_policy": "Not-Analyzed",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "No",
+      "crypto__metadata__storage_location": "Registry"
+     },
+     "recoverability": {
+      "family__name": "Trigona",
+      "family__confidence": "High",
+      "family__variant": "Undetermined",
+      "family__builder__lineage": "Undetermined",
+      "family__timeline__first_seen": "2024-02-01",
+      "family__timeline__evidence": "compile-timestamp",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "High",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "None",
+      "recovery__method__required_artifacts": "Undetermined",
+      "recovery__method__required_conditions": "Undetermined",
+      "recovery__keyspace__exponent": "256",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Infeasible",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "Delphi 자체 구현 랜섬웨어. AES-256(키 32바이트, 0x425e60)을 SafeRandomizer 로 생성한 키/IV 로 사용하며, 키는 파일 순회 밖에서 1회 생성되어 피해자 단위이다(Per-Victim). SafeRandomizer 는 두 연속 QueryPerformanceCounter 차의 최하위 비트를 1000회 누적하는 지터 난수로, 알고리즘 재현 실측 결과 출력 엔트로피가 7.08/8.0 비트에 달해 견고하며 감염 시각과 무관하다. 자체 SimpleRSA 는 큰 난수를 생성하지 않아(RSA 소수 런타임 생성 부재) 약한 소수 공격이 성립하지 않고, 세션 키는 공격자 개인키 없이 복호 불가하다. 관측된 전 계층에서 복구 가능한 약점이 없어 복구 불가(Infeasible)로 판정한다. 공개키 저장 경로와 SimpleBigInt 의 형식 검증은 향후 과제로 남긴다.",
+      "summary__key_findings": "SafeRandomizer 를 재현 실측하여 엔트로피 7.08/8 비트로 견고함을 확인하였다(QPC 지터, 시각 무관). RSA 소수 생성용 큰 난수 경로가 없어 약한 소수 취약점이 배제되며, key.scope 는 Per-Victim 으로 확정된다. 복구 불가로 판정을 확정하되, 자체 SimpleBigInt 의 형식 검증은 별도 과제이다."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--649816ab-ea68-4f60-86e4-fb6c5c9cdd39",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--22c2ce46-99df-4583-a280-35182ce9ff7a",
+   "target_ref": "malware--345b30e0-b09c-4fae-bd80-9d3d0530d807"
+  }
+ ]
+}

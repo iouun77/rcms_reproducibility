@@ -1,0 +1,1181 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+ "title": "RCMS 1.0 property-extension for STIX 2.1 malware-analysis",
+ "type": "object",
+ "required": [
+  "extension_type",
+  "rcms_version",
+  "cryptographic",
+  "recoverability"
+ ],
+ "properties": {
+  "extension_type": {
+   "const": "property-extension"
+  },
+  "rcms_version": {
+   "const": "RCMS-1.0"
+  },
+  "identification": {
+   "type": "object",
+   "properties": {
+    "meta__schema__version": {
+     "type": "string",
+     "description": "RCMS meta.schema.version (Required, Extended)"
+    },
+    "meta__record__id": {
+     "type": "string",
+     "description": "RCMS meta.record.id (Required, Extended)"
+    },
+    "meta__analysis__performer": {
+     "type": "string",
+     "description": "RCMS meta.analysis.performer (Required, Extended)"
+    },
+    "meta__source__dataset": {
+     "type": "string",
+     "description": "RCMS meta.source.dataset (Optional, Extended)"
+    },
+    "evidence__source": {
+     "type": "string",
+     "description": "RCMS evidence.source (Optional, Extended)",
+     "enum": [
+      "Literature",
+      "This-Study",
+      "Vendor",
+      "Unverified"
+     ]
+    },
+    "evidence__artifacts": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS evidence.artifacts (Optional, Extended)"
+    },
+    "sample__hash__sha256": {
+     "type": "string",
+     "description": "RCMS sample.hash.sha256 (Required, Extended)"
+    },
+    "sample__file__type": {
+     "type": "string",
+     "description": "RCMS sample.file.type (Required, Extended)",
+     "enum": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "Script",
+      "Other",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "sample__target__platform": {
+     "type": "string",
+     "description": "RCMS sample.target.platform (Required, Extended)",
+     "enum": [
+      "Windows",
+      "Linux",
+      "ESXi",
+      "macOS",
+      "Multi",
+      "Other",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "sample__hash__md5": {
+     "type": "string",
+     "description": "RCMS sample.hash.md5 (Optional, Extended)"
+    },
+    "sample__hash__import_hash": {
+     "type": "string",
+     "description": "RCMS sample.hash.import_hash (Optional, Extended)"
+    },
+    "sample__compile__timestamp": {
+     "type": "string",
+     "description": "RCMS sample.compile.timestamp (Optional, Extended)"
+    },
+    "sample__packer__name": {
+     "type": "string",
+     "description": "RCMS sample.packer.name (Optional, Extended)",
+     "enum": [
+      "None",
+      "UPX",
+      "Themida",
+      "Custom",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "ransom_note__present": {
+     "type": "string",
+     "description": "RCMS ransom_note.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "ransom_note__file__name": {
+     "type": "string",
+     "description": "RCMS ransom_note.file.name (Optional, Extended)"
+    },
+    "ransom_note__file__hash": {
+     "type": "string",
+     "description": "RCMS ransom_note.file.hash (Optional, Extended)"
+    },
+    "ransom_note__language": {
+     "type": "string",
+     "description": "RCMS ransom_note.language (Optional, Extended)",
+     "enum": [
+      "EN",
+      "RU",
+      "CN",
+      "KR",
+      "Multi",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "ransom_note__template__id": {
+     "type": "string",
+     "description": "RCMS ransom_note.template.id (Optional, Extended)"
+    },
+    "payment__contact": {
+     "type": "string",
+     "description": "RCMS payment.contact (Optional, Extended)"
+    },
+    "payment__method": {
+     "type": "string",
+     "description": "RCMS payment.method (Optional, Extended)",
+     "enum": [
+      "BTC",
+      "XMR",
+      "Other",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "payment__victim_id__present": {
+     "type": "string",
+     "description": "RCMS payment.victim_id.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "payment__victim_id__format": {
+     "type": "string",
+     "description": "RCMS payment.victim_id.format (Optional, Extended)",
+     "enum": [
+      "UUID",
+      "Numeric",
+      "Base64",
+      "Custom",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "payment__negotiation__channel": {
+     "type": "string",
+     "description": "RCMS payment.negotiation.channel (Optional, Extended)",
+     "enum": [
+      "Tor",
+      "Email",
+      "Tox",
+      "Telegram",
+      "Session",
+      "Signal",
+      "Matrix",
+      "Other",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "payment__tor_site__present": {
+     "type": "string",
+     "description": "RCMS payment.tor_site.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "decryptor__public__present": {
+     "type": "string",
+     "description": "RCMS decryptor.public.present (Conditional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "decryptor__public__reference": {
+     "type": "string",
+     "description": "RCMS decryptor.public.reference (Optional, Extended)"
+    },
+    "decryptor__public__type": {
+     "type": "string",
+     "description": "RCMS decryptor.public.type (Optional, Extended)",
+     "enum": [
+      "Public",
+      "Vendor",
+      "Research",
+      "Internal",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "decryptor__public__availability": {
+     "type": "string",
+     "description": "RCMS decryptor.public.availability (Optional, Extended)",
+     "enum": [
+      "Available",
+      "Partial",
+      "Unavailable",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "behavioral": {
+   "type": "object",
+   "properties": {
+    "target__file_extension__included": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS target.file_extension.included (Optional, Extended)"
+    },
+    "target__file_extension__excluded": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS target.file_extension.excluded (Optional, Extended)"
+    },
+    "target__file_extension__policy": {
+     "type": "string",
+     "description": "RCMS target.file_extension.policy (Optional, Extended)",
+     "enum": [
+      "Include-Only",
+      "Exclude-Only",
+      "Both",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "target__directory__included": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS target.directory.included (Optional, Extended)"
+    },
+    "target__directory__excluded": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS target.directory.excluded (Optional, Extended)"
+    },
+    "target__network_share__targeted": {
+     "type": "string",
+     "description": "RCMS target.network_share.targeted (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "target__removable_media__targeted": {
+     "type": "string",
+     "description": "RCMS target.removable_media.targeted (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "target__virtual_machine__targeted": {
+     "type": "string",
+     "description": "RCMS target.virtual_machine.targeted (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__shadow_copy__deletion": {
+     "type": "string",
+     "description": "RCMS impact.shadow_copy.deletion (Conditional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__backup__deletion": {
+     "type": "string",
+     "description": "RCMS impact.backup.deletion (Conditional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__process__termination": {
+     "type": "string",
+     "description": "RCMS impact.process.termination (Conditional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__event_log__deletion": {
+     "type": "string",
+     "description": "RCMS impact.event_log.deletion (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__service__termination": {
+     "type": "string",
+     "description": "RCMS impact.service.termination (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__safe_mode__modification": {
+     "type": "string",
+     "description": "RCMS impact.safe_mode.modification (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__lateral_movement__present": {
+     "type": "string",
+     "description": "RCMS impact.lateral_movement.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__smb__present": {
+     "type": "string",
+     "description": "RCMS impact.smb.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__psexec__present": {
+     "type": "string",
+     "description": "RCMS impact.psexec.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__active_directory__enumeration": {
+     "type": "string",
+     "description": "RCMS impact.active_directory.enumeration (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "impact__worm_capability__present": {
+     "type": "string",
+     "description": "RCMS impact.worm_capability.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "cryptographic": {
+   "type": "object",
+   "properties": {
+    "crypto__symmetric__algorithm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS crypto.symmetric.algorithm (Required, Core)"
+    },
+    "crypto__symmetric__key_size": {
+     "type": "string",
+     "description": "RCMS crypto.symmetric.key_size (Optional, Core)"
+    },
+    "crypto__symmetric__block_mode": {
+     "type": "string",
+     "description": "RCMS crypto.symmetric.block_mode (Optional, Core)",
+     "enum": [
+      "CBC",
+      "CTR",
+      "GCM",
+      "ECB",
+      "CFB",
+      "OFB",
+      "XOR-Stream",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__asymmetric__algorithm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS crypto.asymmetric.algorithm (Optional, Core)"
+    },
+    "crypto__asymmetric__key_size": {
+     "type": "string",
+     "description": "RCMS crypto.asymmetric.key_size (Optional, Core)"
+    },
+    "crypto__scheme__architecture": {
+     "type": "string",
+     "description": "RCMS crypto.scheme.architecture (Required, Extended)",
+     "enum": [
+      "Pure-Symmetric",
+      "Hybrid",
+      "Envelope",
+      "Custom",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__workflow__type": {
+     "type": "string",
+     "description": "RCMS crypto.workflow.type (Required, Extended)",
+     "enum": [
+      "Single-Stage",
+      "Two-Stage",
+      "Multi-Stage",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__custom_implementation__present": {
+     "type": "string",
+     "description": "RCMS crypto.custom_implementation.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__library__name": {
+     "type": "string",
+     "description": "RCMS crypto.library.name (Optional, Extended)",
+     "enum": [
+      "CryptoAPI",
+      "CNG",
+      "OpenSSL",
+      "Libsodium",
+      "CryptoPP",
+      "Custom",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__random_number_generator__source": {
+     "type": "string",
+     "description": "RCMS crypto.random_number_generator.source (Required, Core)",
+     "enum": [
+      "CSPRNG-WinAPI",
+      "Libc-Rand",
+      "Time-Based",
+      "Tick-Based",
+      "Custom-PRNG",
+      "Hardware",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__random_number_generator__seed_source": {
+     "type": "string",
+     "description": "RCMS crypto.random_number_generator.seed_source (Conditional, Core)",
+     "enum": [
+      "OS-Managed",
+      "SystemTime",
+      "TickCount",
+      "ProcessId",
+      "ThreadId",
+      "HardwareRNG",
+      "UserInput",
+      "Hardcoded",
+      "Composite",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__random_number_generator__algorithm": {
+     "type": "string",
+     "description": "RCMS crypto.random_number_generator.algorithm (Conditional, Extended)",
+     "enum": [
+      "MT19937",
+      "LCG",
+      "Xorshift",
+      "RC4-PRGA",
+      "CTR-DRBG",
+      "Hash-DRBG",
+      "Platform-CSPRNG",
+      "Custom",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__random_number_generator__applied_to": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS crypto.random_number_generator.applied_to (Optional, Extended)"
+    },
+    "crypto__random_number_generator__function": {
+     "type": [
+      "object",
+      "string"
+     ],
+     "description": "RCMS crypto.random_number_generator.function (Optional, Extended)"
+    },
+    "crypto__random_number_generator__reseeding": {
+     "type": "string",
+     "description": "RCMS crypto.random_number_generator.reseeding (Optional, Extended)",
+     "enum": [
+      "Per-File",
+      "Per-Session",
+      "Once",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__key__scope": {
+     "type": "string",
+     "description": "RCMS crypto.key.scope (Required, Core)",
+     "enum": [
+      "Per-File",
+      "Per-Victim",
+      "Per-Campaign",
+      "Global-Hardcoded",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__key__wrapping": {
+     "type": "string",
+     "description": "RCMS crypto.key.wrapping (Required, Core)",
+     "enum": [
+      "RSA-Wrapped",
+      "ECC-Wrapped",
+      "Plaintext",
+      "Custom",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__key__reuse": {
+     "type": "string",
+     "description": "RCMS crypto.key.reuse (Conditional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__key__generation_function": {
+     "type": [
+      "object",
+      "string"
+     ],
+     "description": "RCMS crypto.key.generation_function (Optional, Extended)"
+    },
+    "crypto__key__wrapping_sequence": {
+     "type": "string",
+     "description": "RCMS crypto.key.wrapping_sequence (Optional, Core)"
+    },
+    "crypto__key__storage_location": {
+     "type": "string",
+     "description": "RCMS crypto.key.storage_location (Optional, Core)",
+     "enum": [
+      "Header",
+      "Footer",
+      "Note",
+      "Registry",
+      "C2",
+      "Sidecar",
+      "Metadata",
+      "Hardcoded",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__session_key__generation": {
+     "type": "string",
+     "description": "RCMS crypto.session_key.generation (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__file_key__present": {
+     "type": "string",
+     "description": "RCMS crypto.file_key.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__victim_key__present": {
+     "type": "string",
+     "description": "RCMS crypto.victim_key.present (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__iv__method": {
+     "type": "string",
+     "description": "RCMS crypto.iv.method (Required, Core)",
+     "enum": [
+      "Random-CSPRNG",
+      "Static",
+      "Reused",
+      "Counter",
+      "Derived",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__iv__function": {
+     "type": [
+      "object",
+      "string"
+     ],
+     "description": "RCMS crypto.iv.function (Optional, Extended)"
+    },
+    "crypto__iv__storage_location": {
+     "type": "string",
+     "description": "RCMS crypto.iv.storage_location (Optional, Extended)",
+     "enum": [
+      "Header",
+      "Footer",
+      "Note",
+      "Registry",
+      "C2",
+      "Sidecar",
+      "Metadata",
+      "Hardcoded",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__kdf__present": {
+     "type": "string",
+     "description": "RCMS crypto.kdf.present (Optional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__kdf__algorithm": {
+     "type": "string",
+     "description": "RCMS crypto.kdf.algorithm (Optional, Extended)",
+     "enum": [
+      "PBKDF2",
+      "HKDF",
+      "Argon2",
+      "Bcrypt",
+      "Custom",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__kdf__iteration_count": {
+     "type": "string",
+     "description": "RCMS crypto.kdf.iteration_count (Optional, Extended)"
+    },
+    "crypto__kdf__salt_source": {
+     "type": "string",
+     "description": "RCMS crypto.kdf.salt_source (Optional, Extended)",
+     "enum": [
+      "Random",
+      "Static",
+      "Hardcoded",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__kdf__output_size": {
+     "type": "string",
+     "description": "RCMS crypto.kdf.output_size (Optional, Extended)"
+    },
+    "crypto__encryption__extent": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS crypto.encryption.extent (Required, Core)"
+    },
+    "crypto__encryption__size_policy": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS crypto.encryption.size_policy (Optional, Extended)"
+    },
+    "crypto__file_marker__pattern": {
+     "type": "string",
+     "description": "RCMS crypto.file_marker.pattern (Optional, Extended)"
+    },
+    "crypto__original_size__preserved": {
+     "type": "string",
+     "description": "RCMS crypto.original_size.preserved (Optional, Extended)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__metadata__storage_location": {
+     "type": "string",
+     "description": "RCMS crypto.metadata.storage_location (Optional, Extended)",
+     "enum": [
+      "Header",
+      "Footer",
+      "Note",
+      "Registry",
+      "C2",
+      "Sidecar",
+      "Metadata",
+      "Hardcoded",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "recoverability": {
+   "type": "object",
+   "properties": {
+    "family__name": {
+     "type": "string",
+     "description": "RCMS family.name (Conditional, Extended)"
+    },
+    "family__confidence": {
+     "type": "string",
+     "description": "RCMS family.confidence (Optional, Extended)",
+     "enum": [
+      "High",
+      "Medium",
+      "Low",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "family__variant": {
+     "type": "string",
+     "description": "RCMS family.variant (Optional, Extended)"
+    },
+    "family__builder__lineage": {
+     "type": "string",
+     "description": "RCMS family.builder.lineage (Optional, Extended)",
+     "enum": [
+      "Babuk-Leaked",
+      "Conti-Leaked",
+      "Thanos",
+      "Chaos",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "family__timeline__first_seen": {
+     "type": "string",
+     "description": "RCMS family.timeline.first_seen (Optional, Extended)"
+    },
+    "family__timeline__evidence": {
+     "type": "string",
+     "description": "RCMS family.timeline.evidence (Conditional, Extended)",
+     "enum": [
+      "VT-first-seen",
+      "compile-timestamp",
+      "builder-leak-date",
+      "public-report",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__weak_rng__detected": {
+     "type": "string",
+     "description": "RCMS weakness.weak_rng.detected (Conditional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__predictable_seed__detected": {
+     "type": "string",
+     "description": "RCMS weakness.predictable_seed.detected (Conditional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__hardcoded_key__detected": {
+     "type": "string",
+     "description": "RCMS weakness.hardcoded_key.detected (Conditional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__static_iv__detected": {
+     "type": "string",
+     "description": "RCMS weakness.static_iv.detected (Optional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__key_reuse__detected": {
+     "type": "string",
+     "description": "RCMS weakness.key_reuse.detected (Optional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "weakness__custom_implementation__risk_level": {
+     "type": "string",
+     "description": "RCMS weakness.custom_implementation.risk_level (Optional, Core)",
+     "enum": [
+      "Low",
+      "Medium",
+      "High",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "crypto__known_plaintext__availability": {
+     "type": "string",
+     "description": "RCMS crypto.known_plaintext.availability (Optional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__method__class": {
+     "type": "string",
+     "description": "RCMS recovery.method.class (Conditional, Core)",
+     "enum": [
+      "Weak-RNG",
+      "Hardcoded-Key",
+      "Key-Reuse",
+      "Static-IV",
+      "Memory-Key",
+      "KDF-Weakness",
+      "None",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__method__required_artifacts": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "type": "string",
+       "enum": [
+        "None",
+        "Undetermined",
+        "Not-Analyzed"
+       ]
+      }
+     ],
+     "description": "RCMS recovery.method.required_artifacts (Optional, Core)"
+    },
+    "recovery__method__required_conditions": {
+     "type": [
+      "object",
+      "string"
+     ],
+     "description": "RCMS recovery.method.required_conditions (Optional, Core)"
+    },
+    "recovery__keyspace__exponent": {
+     "type": "string",
+     "description": "RCMS recovery.keyspace.exponent (Optional, Core)"
+    },
+    "recovery__bruteforce__feasibility": {
+     "type": "string",
+     "description": "RCMS recovery.bruteforce.feasibility (Conditional, Core)",
+     "enum": [
+      "Immediate",
+      "Conditional",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__seed__feasibility": {
+     "type": "string",
+     "description": "RCMS recovery.seed.feasibility (Conditional, Core)",
+     "enum": [
+      "Yes",
+      "No",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__assessment__class": {
+     "type": "string",
+     "description": "RCMS recovery.assessment.class (Conditional, Core)",
+     "enum": [
+      "Full",
+      "Partial",
+      "Keyspace-Reduced",
+      "Infeasible",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__assessment__evidence_completeness": {
+     "type": "string",
+     "description": "RCMS recovery.assessment.evidence_completeness (Conditional, Core)",
+     "enum": [
+      "Complete",
+      "Partial",
+      "Insufficient",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "recovery__assessment__confidence": {
+     "type": "string",
+     "description": "RCMS recovery.assessment.confidence (Conditional, Core)",
+     "enum": [
+      "High",
+      "Medium",
+      "Low",
+      "Undetermined",
+      "Not-Analyzed"
+     ]
+    },
+    "summary__verdict": {
+     "type": "string",
+     "description": "RCMS summary.verdict (Conditional, Extended)"
+    },
+    "summary__key_findings": {
+     "type": "string",
+     "description": "RCMS summary.key_findings (Optional, Extended)"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

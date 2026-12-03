@@ -1,0 +1,214 @@
+{
+ "type": "bundle",
+ "id": "bundle--35fa9e20-c7f5-4c85-a3fa-a32b942ebf5e",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--050d315f-e2dd-5390-a175-6f818f18cd0c",
+   "hashes": {
+    "SHA-256": "00ee14f71eced2f9d5d4c471c379ca1da565acc96c54530ba3897bac0b83d13a",
+    "MD5": "fe188fa52f636d1e57f2c000185cdc6c"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--48bfeedf-315c-477b-9066-dbdc60ab27d7",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "Pysa",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--050d315f-e2dd-5390-a175-6f818f18cd0c"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--d1b5cb2c-698f-4e82-af0e-043fcfe06f70",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--050d315f-e2dd-5390-a175-6f818f18cd0c",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S14",
+      "meta__analysis__performer": "This-Study",
+      "meta__source__dataset": "public-feed",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "crypto constants",
+       "disassembly (static)"
+      ],
+      "sample__hash__sha256": "00ee14f71eced2f9d5d4c471c379ca1da565acc96c54530ba3897bac0b83d13a",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "fe188fa52f636d1e57f2c000185cdc6c",
+      "sample__hash__import_hash": "b5e8bd2552848bb7bf2f28228d014742",
+      "sample__compile__timestamp": "2020-12-22",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "Readme.README",
+      "ransom_note__file__hash": "Undetermined",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Not-Analyzed",
+      "payment__contact": "RobertGunther@onionmail.org",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "Yes",
+      "payment__victim_id__format": "Undetermined",
+      "payment__negotiation__channel": "Email",
+      "payment__tor_site__present": "Yes",
+      "decryptor__public__present": "No",
+      "decryptor__public__reference": "None",
+      "decryptor__public__type": "None",
+      "decryptor__public__availability": "None"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": "Undetermined",
+      "target__file_extension__policy": "Exclude-Only",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": [
+       "windows"
+      ],
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Undetermined",
+      "impact__backup__deletion": "No",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "No",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "No",
+      "impact__lateral_movement__present": "Yes",
+      "impact__smb__present": "No",
+      "impact__psexec__present": "No",
+      "impact__active_directory__enumeration": "Undetermined",
+      "impact__worm_capability__present": "No"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "AES"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "CBC",
+      "crypto__asymmetric__algorithm": [
+       "RSA"
+      ],
+      "crypto__asymmetric__key_size": "2048",
+      "crypto__scheme__architecture": "Hybrid",
+      "crypto__workflow__type": "Multi-Stage",
+      "crypto__custom_implementation__present": "No",
+      "crypto__library__name": "CryptoAPI",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Platform-CSPRNG",
+      "crypto__random_number_generator__applied_to": [
+       "key-generation"
+      ],
+      "crypto__random_number_generator__function": "Undetermined",
+      "crypto__random_number_generator__reseeding": "Undetermined",
+      "crypto__key__scope": "Per-File",
+      "crypto__key__wrapping": "RSA-Wrapped",
+      "crypto__key__reuse": "No",
+      "crypto__key__generation_function": "Undetermined",
+      "crypto__key__wrapping_sequence": "AES->RSA",
+      "crypto__key__storage_location": "Header",
+      "crypto__session_key__generation": "Yes",
+      "crypto__file_key__present": "Yes",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Random-CSPRNG",
+      "crypto__iv__function": "Undetermined",
+      "crypto__iv__storage_location": "Header",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": [
+       "Full"
+      ],
+      "crypto__encryption__size_policy": "Undetermined",
+      "crypto__file_marker__pattern": "Undetermined",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Header"
+     },
+     "recoverability": {
+      "family__name": "Pysa",
+      "family__confidence": "High",
+      "family__variant": "Mespinoza",
+      "family__builder__lineage": "None",
+      "family__timeline__first_seen": "2019-10",
+      "family__timeline__evidence": "public-report",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "No",
+      "weakness__key_reuse__detected": "No",
+      "weakness__custom_implementation__risk_level": "Low",
+      "crypto__known_plaintext__availability": "No",
+      "recovery__method__class": "None",
+      "recovery__method__required_artifacts": "None",
+      "recovery__method__required_conditions": "None",
+      "recovery__keyspace__exponent": "256",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Infeasible",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "Pysa: Infeasible",
+      "summary__key_findings": "[\"AES-CBC+RSA\",\"targeted\"]"
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ff12781f-db7c-4d0f-a7b3-5d5621df16ec",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--d1b5cb2c-698f-4e82-af0e-043fcfe06f70",
+   "target_ref": "malware--48bfeedf-315c-477b-9066-dbdc60ab27d7"
+  }
+ ]
+}

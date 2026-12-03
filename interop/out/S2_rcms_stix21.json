@@ -1,0 +1,262 @@
+{
+ "type": "bundle",
+ "id": "bundle--e8642a30-71f6-4457-9594-02a63462dbba",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS authors (KISA)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "extension-definition",
+   "spec_version": "2.1",
+   "id": "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "name": "RCMS ransomware cryptographic behavior",
+   "description": "RCMS 1.0 fields attached to a malware-analysis object. Property name = RCMS field path with '.' replaced by '__', grouped by layer. Value states None/Undetermined/Not-Analyzed are strings.",
+   "schema": "https://github.com/iouun77/rcms_reproducibility/blob/v1.0.0/interop/stix/rcms-extension-schema.json",
+   "version": "1.0.0",
+   "extension_types": [
+    "property-extension"
+   ]
+  },
+  {
+   "type": "file",
+   "spec_version": "2.1",
+   "id": "file--774909d2-1b22-5b4b-985d-8d37f22b44ca",
+   "hashes": {
+    "SHA-256": "ff8bfcc5c0a6d02684d4a02694d1643381d8a4c6d2b970b055a5131ad3c6cb2c",
+    "MD5": "d70fff299e5a8ecba6cb8a7da95a9afd"
+   }
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--b953ab60-f0f4-4f5a-8bc3-45642ea2027f",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "name": "EndPoint",
+   "is_family": false,
+   "malware_types": [
+    "ransomware"
+   ],
+   "sample_refs": [
+    "file--774909d2-1b22-5b4b-985d-8d37f22b44ca"
+   ]
+  },
+  {
+   "type": "malware-analysis",
+   "spec_version": "2.1",
+   "id": "malware-analysis--d5250ed7-047e-4e3f-8ce4-67a3b3e240fb",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "created_by_ref": "identity--0ec4ed98-0d9f-4417-b137-56134cccbe34",
+   "product": "rcms-static-analysis",
+   "result": "malicious",
+   "sample_ref": "file--774909d2-1b22-5b4b-985d-8d37f22b44ca",
+   "extensions": {
+    "extension-definition--7c3658af-562f-4f35-ad5f-e72b92d48324": {
+     "extension_type": "property-extension",
+     "rcms_version": "RCMS-1.0",
+     "identification": {
+      "meta__schema__version": "RCMS-1.0",
+      "meta__record__id": "S2",
+      "meta__analysis__performer": "RCMS pilot (static-only)",
+      "meta__source__dataset": "user-provided sample + victim ciphertext/plaintext pair",
+      "evidence__source": "This-Study",
+      "evidence__artifacts": [
+       "PE header",
+       "import table",
+       "string table",
+       "crypto constants",
+       "public reporting (family.timeline only)",
+       "disassembly (capstone x86)",
+       "two victim ciphertext files",
+       "one plaintext/ciphertext pair (_dec_1.jpg)",
+       "recovered 12288-byte keystream"
+      ],
+      "sample__hash__sha256": "ff8bfcc5c0a6d02684d4a02694d1643381d8a4c6d2b970b055a5131ad3c6cb2c",
+      "sample__file__type": "PE",
+      "sample__target__platform": "Windows",
+      "sample__hash__md5": "d70fff299e5a8ecba6cb8a7da95a9afd",
+      "sample__hash__import_hash": "96272ca8281bc1f950eb461a23ea5021",
+      "sample__compile__timestamp": "2025-09-17T18:03:45Z",
+      "sample__packer__name": "None",
+      "ransom_note__present": "Yes",
+      "ransom_note__file__name": "How To Restore Your Files.txt",
+      "ransom_note__file__hash": "Not-Analyzed",
+      "ransom_note__language": "EN",
+      "ransom_note__template__id": "Undetermined",
+      "payment__contact": "session:05a4517811b4693787ffad706f60f020066f79801763fe3c6cefbab5c030cfd900",
+      "payment__method": "Undetermined",
+      "payment__victim_id__present": "No",
+      "payment__victim_id__format": "None",
+      "payment__negotiation__channel": "Session",
+      "payment__tor_site__present": "No",
+      "decryptor__public__present": "No",
+      "decryptor__public__reference": "None",
+      "decryptor__public__type": "None",
+      "decryptor__public__availability": "None"
+     },
+     "behavioral": {
+      "target__file_extension__included": "Undetermined",
+      "target__file_extension__excluded": [
+       ".exe",
+       ".dll",
+       ".msi",
+       ".endpoint"
+      ],
+      "target__file_extension__policy": "Exclude-Only",
+      "target__directory__included": "Undetermined",
+      "target__directory__excluded": [
+       "Windows",
+       "Windows.old",
+       "Boot",
+       "Program Files",
+       "Program Files (x86)",
+       "ProgramData",
+       "All Users",
+       "AppData",
+       "$Recycle.Bin",
+       "#recycle",
+       "System Volume Information",
+       "Tor Browser",
+       "Mozilla",
+       "Mozilla Firefox",
+       "Opera",
+       "Opera Software",
+       "Google",
+       "Internet Explorer",
+       "found.000",
+       "found.001"
+      ],
+      "target__network_share__targeted": "Yes",
+      "target__removable_media__targeted": "Undetermined",
+      "target__virtual_machine__targeted": "Undetermined",
+      "impact__shadow_copy__deletion": "Yes",
+      "impact__backup__deletion": "Undetermined",
+      "impact__process__termination": "Yes",
+      "impact__event_log__deletion": "No",
+      "impact__service__termination": "Yes",
+      "impact__safe_mode__modification": "No",
+      "impact__lateral_movement__present": "Undetermined",
+      "impact__smb__present": "Undetermined",
+      "impact__psexec__present": "No",
+      "impact__active_directory__enumeration": "No",
+      "impact__worm_capability__present": "Undetermined"
+     },
+     "cryptographic": {
+      "crypto__symmetric__algorithm": [
+       "ChaCha20"
+      ],
+      "crypto__symmetric__key_size": "256",
+      "crypto__symmetric__block_mode": "XOR-Stream",
+      "crypto__asymmetric__algorithm": "Undetermined",
+      "crypto__asymmetric__key_size": "Not-Analyzed",
+      "crypto__scheme__architecture": "Undetermined",
+      "crypto__workflow__type": "Undetermined",
+      "crypto__custom_implementation__present": "Yes",
+      "crypto__library__name": "Custom",
+      "crypto__random_number_generator__source": "CSPRNG-WinAPI",
+      "crypto__random_number_generator__seed_source": "OS-Managed",
+      "crypto__random_number_generator__algorithm": "Platform-CSPRNG",
+      "crypto__random_number_generator__applied_to": [
+       "symmetric-key",
+       "iv"
+      ],
+      "crypto__random_number_generator__function": "Not-Analyzed",
+      "crypto__random_number_generator__reseeding": "None",
+      "crypto__key__scope": "Per-Victim",
+      "crypto__key__wrapping": "Undetermined",
+      "crypto__key__reuse": "Yes",
+      "crypto__key__generation_function": "Not-Analyzed",
+      "crypto__key__wrapping_sequence": "Not-Analyzed",
+      "crypto__key__storage_location": "Footer",
+      "crypto__session_key__generation": "No",
+      "crypto__file_key__present": "No",
+      "crypto__victim_key__present": "Yes",
+      "crypto__iv__method": "Reused",
+      "crypto__iv__function": "[{\"name\": \"chacha_state_init\", \"address\": \"0x4017c0\", \"evidence\": \"nonce loaded from global 0x42c1f4 into state[13..15]\"}]",
+      "crypto__iv__storage_location": "Footer",
+      "crypto__kdf__present": "No",
+      "crypto__kdf__algorithm": "None",
+      "crypto__kdf__iteration_count": "None",
+      "crypto__kdf__salt_source": "None",
+      "crypto__kdf__output_size": "None",
+      "crypto__encryption__extent": [
+       "Header-Only",
+       "Partial",
+       "Intermittent"
+      ],
+      "crypto__encryption__size_policy": [
+       "<=12288B: first size/3 bytes",
+       "12288B..5MB: first 12288B",
+       "5MB..20MB: 3 x 32KB chunks, step size/3",
+       "20MB..100MB: 512KB chunks, step 10MB",
+       "100MB..1GB: 1MB chunks, step 10MB",
+       ">1GB: 10 x 10MB chunks, step 30MB"
+      ],
+      "crypto__file_marker__pattern": "trailing 1592-byte footer, byte-identical across files of the same victim",
+      "crypto__original_size__preserved": "Yes",
+      "crypto__metadata__storage_location": "Footer"
+     },
+     "recoverability": {
+      "family__name": "EndPoint",
+      "family__confidence": "High",
+      "family__variant": "Undetermined",
+      "family__builder__lineage": "Babuk-Leaked",
+      "family__timeline__first_seen": "2023-06-01",
+      "family__timeline__evidence": "builder-leak-date",
+      "weakness__weak_rng__detected": "No",
+      "weakness__predictable_seed__detected": "No",
+      "weakness__hardcoded_key__detected": "No",
+      "weakness__static_iv__detected": "Yes",
+      "weakness__key_reuse__detected": "Yes",
+      "weakness__custom_implementation__risk_level": "Medium",
+      "crypto__known_plaintext__availability": "Yes",
+      "recovery__method__class": "Key-Reuse",
+      "recovery__method__required_artifacts": [
+       "one plaintext/ciphertext pair from the same infection (>=12288B original recommended)",
+       "the encrypted files"
+      ],
+      "recovery__method__required_conditions": {
+       "keystream_reuse_confirmed": {
+        "status": "Confirmed",
+        "evidence": "key schedule reuse across files (static analysis)"
+       },
+       "candidate_verifiable": {
+        "status": "Confirmed",
+        "evidence": "known-plaintext candidate (file header)"
+       }
+      },
+      "recovery__keyspace__exponent": "0",
+      "recovery__bruteforce__feasibility": "No",
+      "recovery__seed__feasibility": "No",
+      "recovery__assessment__class": "Full",
+      "recovery__assessment__evidence_completeness": "Complete",
+      "recovery__assessment__confidence": "High",
+      "summary__verdict": "EndPoint (Babuk 빌더 계보). 이중 갈취형으로 섀도 복사본을 삭제하고 네트워크 공유를 열거한다. ChaCha20-256 스트림 암호를 쓰되 키·nonce 를 실행 단위로 고정하고 블록 카운터를 상수 0x14 로 두어, 모든 파일이 동일한 키스트림을 공유한다. 평문/암호문 쌍 하나로 전량 복구가 가능하며, 실제 피해 파일로 복호화를 검증하였다.",
+      "summary__key_findings": "전역 키 0x42e120 과 nonce 0x42c1f4 가 실행 시작 시 한 번만 설정되고 파일 루프 안에서 갱신되지 않는다. 암호화 루틴이 카운터로 상수 0x14 를 넘긴다. 평문/암호문 쌍에서 12,288바이트 키스트림을 추출하여 동일 세션의 피해 파일을 원본과 바이트 단위로 일치하게 복호화하였다."
+     }
+    }
+   }
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--09fa20ab-b435-4a40-8dc8-41d7da6f8566",
+   "created": "2026-11-23T00:00:00.000Z",
+   "modified": "2026-11-23T00:00:00.000Z",
+   "relationship_type": "analysis-of",
+   "source_ref": "malware-analysis--d5250ed7-047e-4e3f-8ce4-67a3b3e240fb",
+   "target_ref": "malware--b953ab60-f0f4-4f5a-8bc3-45642ea2027f"
+  }
+ ]
+}

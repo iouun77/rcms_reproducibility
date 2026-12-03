@@ -1,0 +1,25 @@
+sample_id,family,method_class,keyspace_exponent,bruteforce,assessment,verification_status
+S1,Weaxor,None,256,No,Infeasible,rule-derived
+S2,EndPoint,Key-Reuse,0,No,Full,conditional (public analysis)
+S3,GandCrab,None,256,No,Infeasible,rule-derived
+S4,Phobos,Undetermined,Undetermined,Undetermined,Undetermined,withheld (indicator or keyspace Undetermined)
+S5,BlackHunt,None,256,No,Infeasible,rule-derived
+S6,Sodinokibi,Undetermined,256,No,Undetermined,withheld (indicator Undetermined)
+S7,Trigona,None,256,No,Infeasible,rule-derived
+S8,LockBit,None,128,No,Infeasible,rule-derived
+S9,Rhysida,Weak-RNG,32,Immediate,Full,conditional (public analysis)
+S10,WannaCry,Memory-Key,Undetermined,Undetermined,Partial,rule-derived
+S11,Xorist,Hardcoded-Key,0,No,Full,conditional (public analysis)
+S12,Magniber,Weak-RNG,Undetermined,Undetermined,Partial,rule-derived
+S13,Conti,None,256,No,Infeasible,rule-derived
+S14,Pysa,None,256,No,Infeasible,rule-derived
+S15,Cerber,None,Undetermined,Undetermined,Undetermined,withheld (indicator or keyspace Undetermined)
+S16,MedusaLocker,None,256,No,Infeasible,rule-derived
+S17,Akira,Weak-RNG,Undetermined,Undetermined,Partial,rule-derived
+S18,BlackCat,None,256,No,Infeasible,rule-derived
+S19,Ryuk,None,256,No,Infeasible,rule-derived
+S20,Play,None,256,No,Infeasible,rule-derived
+S21,Clop,None,256,No,Infeasible,rule-derived
+S22,INC,None,256,No,Infeasible,rule-derived
+S23,Cactus,None,256,No,Infeasible,rule-derived
+S24,Babuk,Key-Reuse,0,No,Full,rule-derived; code evidence in Supplementary Table S3

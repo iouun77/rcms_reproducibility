@@ -1,0 +1,17 @@
+Concept,STIX 2.1 malware / malware-analysis SDO,MAEC 5.0,MISP objects and galaxy,CycloneDX 1.6 CBOM,RCMS field
+Symmetric algorithm,– (artifact.encryption_algorithm describes transport of a shared artifact),common-attribute encryption-algorithm (on an action),malware-config (free text),"algorithmProperties: assetType=algorithm, primitive",crypto.symmetric.algorithm
+Mode of operation,–,–,–,algorithmProperties.mode,crypto.symmetric.block_mode
+Key size,–,–,crypto-material rsa-modulus-size (asymmetric only),"relatedCryptoMaterialProperties.size, parameterSetIdentifier","crypto.symmetric.key_size, crypto.asymmetric.key_size"
+Key protection / wrapping,–,–,"crypto-material public, modulus (key material, no relation)",relatedCryptoMaterialProperties.securedBy,"crypto.key.wrapping, crypto.key.wrapping_sequence"
+Key scope (per-file / per-victim),–,–,–,–,crypto.key.scope
+Key reuse across files,–,–,–,–,crypto.key.reuse
+IV / nonce generation and reuse,–,–,–,"relatedCryptoMaterial type initialization-vector, nonce (no reuse semantics)","crypto.iv.method, crypto.iv.storage_location"
+RNG source and seed entropy,–,–,–,primitive drbg; material type seed (no entropy space),crypto.random_number_generator.*
+Encryption extent (partial / intermittent),–,–,malware-config (free text),–,"crypto.encryption.extent, size_policy"
+Key storage location,–,–,–,–,crypto.key.storage_location
+File-encryption behavior present,malware.capabilities (no encryption term),"behavior encrypt-files, encrypt-data",malware-analysis result (free text),algorithmProperties.cryptoFunctions encrypt,L2 target.* and impact.*
+Weakness indicators,–,–,–,"certificationLevel / security levels (algorithm strength, not implementation flaws)",weakness.*
+"Recovery method, prerequisites, keyspace",note (free text),–,–,–,"recovery.method.*, recovery.keyspace.exponent"
+Recoverability judgment,note (free text),–,galaxy cluster meta (free-text decryptor references),–,recovery.assessment.class
+Public decryptor availability,external_references (untyped),–,galaxy cluster meta refs,–,decryptor.public.*
+Observation-to-judgment dependency,relationship (untyped for this purpose),behavior -> action refs (behaviors only),object references (untyped),–,"derives_from (schema), evidence.*"
