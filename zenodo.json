@@ -1,0 +1,20 @@
+{
+  "title": "RCMS v1.0.0 - Reproducibility Package",
+  "description": "Reproducibility package for the manuscript \"RCMS: A Ransomware-Native Cryptographic Metadata Schema for Interoperable Sharing and Rule-Based Recoverability Judgments.\" Includes the 108-field RCMS v1.0 schema and derivation rules, an executable rule engine, 24 annotated ransomware records (+1 Linux ELF record), a schema validator and unit tests, a STIX 2.1 extension-definition with bundles and a MISP object template, consumer-side reconstruction, and the blind inter-annotator validation (pilot and confirmatory rounds with sealed outcomes).",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Kim, Kimoon", "affiliation": "Korea Internet & Security Agency (KISA); Korea University", "orcid": "0009-0005-7260-1547"},
+    {"name": "Lee, Seunghyeon", "affiliation": "Korea Internet & Security Agency (KISA)"},
+    {"name": "Cho, Jungsik", "affiliation": "Korea Internet & Security Agency (KISA)"},
+    {"name": "Lee, Dongryun", "affiliation": "Korea Internet & Security Agency (KISA)"},
+    {"name": "Park, Yongkyu", "affiliation": "Korea Internet & Security Agency (KISA)"},
+    {"name": "Kim, Heeseok", "affiliation": "Korea University"}
+  ],
+  "keywords": ["ransomware", "cryptography", "metadata schema", "STIX 2.1", "MISP", "recoverability", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/iouun77/rcms_reproducibility", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
