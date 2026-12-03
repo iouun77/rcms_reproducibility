@@ -1,0 +1,26 @@
+RCMS blind validation - Round 2 (confirmatory)  SEAL RECORD
+Frozen before results (pre-registration date): 2026-11-26
+Scored: 2026-12-02. No annotation time or receipt timestamp recorded.
+No rule or guideline changed after unblinding.
+
+SHA-256 (content integrity):
+  13e5672b761c1b2b1fe93fab4a639a881e7dae8a1dd5e43c19f8526772609ee0  selection_and_labels_r2.csv
+  fd7f336ed3420a11217d4e4524c404cd517464e4d2c8052c4aa0cde6df0374fa  SCORING_PLAN_round2.md
+  5a91e78e9d8eae7726f67670743b99727ef8d4f8886103b6a435072e93d83334  results_templates_round2_ko.md
+  783891eb4b8b223cabb06752dc8098ae0fae591a1f6825c4978cb9f41a285426  code_to_sample_mapping_r2.json
+  3707f21b4ae6c5cf109c99f42e090d6b60126c46291022108038baac48de0a39  guideline_v2_addendum_ko.docx
+  cc0f09813ca25373180b9d32bee9ba4b762091fb2153b07fd6003b0d62f60314  answer_sheet_round2_A1.xlsx
+  c3d92827255f76f4225c9631a4860ff84b46ac30467deffc023a43e251f2cd66  answer_sheet_round2_A2.xlsx
+  9958205ecd0dd2a98d369c8e8c6baab6d952ee04b99a1d319931c4b96960333d  scores_round2.json
+
+Rule-engine version (added 2026-12-03, review 9):
+  The confirmatory round was scored on 2026-12-02 with the then-current evaluate_rules.py.
+  The rule engine was NOT separately hashed at seal time (2026-11-26), and a byte-for-byte
+  copy of that exact seal-time engine is not preserved; this is stated here rather than
+  reconstructed. The engine was subsequently revised for cryptographic correctness
+  (post-confirmatory hardening, reviews 7-9). The CURRENT revised engine is recorded below
+  for traceability, and re-running score_validation.py with it reproduces scores_round2.json
+  identically (assessment agreement 10/10, pooled kappa 0.6959), so the sealed confirmatory
+  results are unchanged by the revision. Independent re-execution of the seal-time engine
+  itself was not performed.
+  370821d0c555a9bc4945c37badcf894ea240502891d7d1af433be61dbf7e8691  scripts/evaluate_rules.py (current, reviews 7-9 revised)

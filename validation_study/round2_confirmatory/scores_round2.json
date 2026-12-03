@@ -1,0 +1,231 @@
+{
+ "kappa_pooled": {
+  "value": 0.6958712530207208,
+  "ci95": [
+   0.5490926355432799,
+   0.7906299151690174
+  ],
+  "pairs": 560
+ },
+ "percent_agreement": 0.6982142857142857,
+ "kappa_by_layer": {
+  "L1": {
+   "fields": 10,
+   "value": 0.7765957446808511,
+   "ci95": [
+    0.5911092472216397,
+    0.9455574912891985
+   ]
+  },
+  "L2": {
+   "fields": 15,
+   "value": 0.3182431824318243,
+   "ci95": [
+    0.1933315407367572,
+    0.43896174124645126
+   ]
+  },
+  "L3": {
+   "fields": 26,
+   "value": 0.8784808599816063,
+   "ci95": [
+    0.7150620768341566,
+    0.9724942570426792
+   ]
+  },
+  "L4": {
+   "fields": 5,
+   "value": 0.6420581655480985,
+   "ci95": [
+    0.4362532523850824,
+    0.8379629629629629
+   ]
+  }
+ },
+ "per_field_kappa_median": 0.5917,
+ "per_field_kappa_values": [
+  0.0,
+  0.0,
+  0.0,
+  0.0217,
+  0.0526,
+  0.0625,
+  0.0816,
+  0.0909,
+  0.1026,
+  0.1139,
+  0.186,
+  0.2157,
+  0.2391,
+  0.2424,
+  0.3878,
+  0.3976,
+  0.4118,
+  0.4286,
+  0.4444,
+  0.4444,
+  0.5082,
+  0.5238,
+  0.5238,
+  0.5312,
+  0.5455,
+  0.5833,
+  0.5833,
+  0.6,
+  0.6154,
+  0.6154,
+  0.6154,
+  0.6154,
+  0.7059,
+  0.7561,
+  0.7561,
+  0.7778,
+  0.7872,
+  0.7872,
+  0.7917,
+  0.7917,
+  0.7917,
+  0.8039,
+  0.8077,
+  0.8077,
+  0.8077,
+  0.8214,
+  0.8214,
+  0.8276,
+  0.8361,
+  0.8387,
+  0.8438,
+  0.863,
+  1.0,
+  1.0
+ ],
+ "per_field_kappa_undefined": [
+  "sample.file.type",
+  "sample.target.platform"
+ ],
+ "integer_exact_agreement": 0.925,
+ "judgments": {
+  "W01": {
+   "A1": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "A2": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "reference_path": true
+  },
+  "W02": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": false
+  },
+  "W03": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": true
+  },
+  "W04": {
+   "A1": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "A2": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "reference_path": true
+  },
+  "W05": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": false
+  },
+  "W06": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": false
+  },
+  "W07": {
+   "A1": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "A2": [
+    "Undetermined",
+    "Undetermined"
+   ],
+   "reference_path": true
+  },
+  "W08": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": true
+  },
+  "W09": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": false
+  },
+  "W10": {
+   "A1": [
+    "None",
+    "Infeasible"
+   ],
+   "A2": [
+    "None",
+    "Infeasible"
+   ],
+   "reference_path": false
+  }
+ },
+ "assessment_agreement_A1_A2": 1.0,
+ "assessment_kappa_A1_A2": 1.0,
+ "path_agreement_A1": {
+  "all": 0.5,
+  "decided": 0.7142857142857143,
+  "n_decided": 7
+ },
+ "path_agreement_A2": {
+  "all": 0.5,
+  "decided": 0.7142857142857143,
+  "n_decided": 7
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "E1_schema_validity": {
+  "checked": 2592,
+  "empty_gate": 0,
+  "total": 2592,
+  "type_violations": 0,
+  "enum_violations": 0,
+  "required_violations": 0,
+  "gate_violations": 0,
+  "note": "validates type, list-element, enum, required, and gate conditions"
+ },
+ "E2_rule_unit_tests": {
+  "total": 56,
+  "passed": 56,
+  "note": "includes Eq.(9) counterexamples (higher-priority path unmet, lower-priority path met), keyspace 0 before thresholds, Undetermined/Not-Analyzed propagation, weakness derivation from observations, and cryptographic-correctness counterexamples (P0-01 mode-aware keystream reuse: CBC/ECB No vs CTR/GCM Yes; P0-02 K3 memory evidence with negation; P0-03 Static-IV Full requires a verifiable candidate; P0-04 seed feasibility separates predictability from observability) R8 additions: mode-aware keystream reuse withholds on an unconfirmed construction or a reuse/scope conflict (not Yes from scope alone); seed feasibility rejects the reserved keyspace exponent k=0. R9 additions: keystream reuse requires membership in the supported stream-mode set (an unsupported named mode is withheld)."
+ },
+ "rule_chain_consistency": {
+  "weakness_mismatches": 0,
+  "method_mismatches": 0,
+  "bruteforce_mismatches": 0,
+  "seed_feasibility_mismatches": 0,
+  "assessment_mismatches": 0,
+  "note": "weakness -> method -> prerequisites -> {bruteforce, seed.feasibility} -> assessment recomputed from observation fields for all 24 records (five derivation chains; seed.feasibility added in the P0-04 revision)"
+ },
+ "judgment_distribution": {
+  "Full": 4,
+  "Partial": 3,
+  "Infeasible": 14,
+  "Undetermined": 3
+ },
+ "coverage": {
+  "OC": "72.8%",
+  "DC": "78.5%",
+  "UR": "21.5%",
+  "GIR": "3.4%",
+  "C_analysis": "98.1%",
+  "DC_plus_UR": "100.0%",
+  "layer_fill_rate": {
+   "L1": "81.6%",
+   "L2": "53.1%",
+   "L3": "86.5%",
+   "L4": "92.1%"
+  },
+  "note": "P0-revision values. Correcting two inherited-bug intermediate weakness cells (S11, S4 weakness.key_reuse.detected, both an L4 field) shifted OC 72.7->72.8, DC 78.4->78.5, UR 21.6->21.5 and L4 fill 91.9->92.1; the recoverability distribution (4/3/14/3), every recovery verdict, and the held-out validation (kappa) are unchanged."
+ }
+}
